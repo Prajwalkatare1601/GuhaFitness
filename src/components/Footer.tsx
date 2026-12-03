@@ -1,0 +1,83 @@
+import { BUSINESS_INFO, NAV_ITEMS } from "@/lib/gym-data";
+
+export default function Footer() {
+  return (
+    <footer className="border-t border-white/10 bg-[#080808] pt-20 pb-12">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+        {/* Official Logo Lockup + Monumental Brand Wordmark */}
+        <div className="flex flex-col items-start justify-between gap-8 border-b border-white/10 pb-12 lg:flex-row lg:items-end">
+          <div>
+            <p className="font-mono-tech mb-4 text-xs tracking-[0.28em] text-[#C5FF00] uppercase">
+              Built Not Born · Bengaluru
+            </p>
+            <p className="font-display text-[clamp(3.6rem,11vw,10.5rem)] font-extrabold leading-[0.82] tracking-[-0.03em] text-white uppercase">
+              GUHA <span className="text-[#C5FF00]">FITNESS</span>
+            </p>
+          </div>
+          <img
+            src="/images/guha-fitness-logo.svg"
+            alt="GUHA FITNESS official emblem"
+            width={240}
+            height={127}
+            loading="lazy"
+            className="h-20 w-auto shrink-0 sm:h-24 lg:h-28"
+          />
+        </div>
+
+        <div className="grid grid-cols-1 gap-10 py-12 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <p className="font-mono-tech text-xs tracking-[0.22em] text-white uppercase">
+              Location
+            </p>
+            <address className="mt-3 space-y-1 text-sm not-italic leading-relaxed text-[#A0A0A0]">
+              {BUSINESS_INFO.addressLines.map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </address>
+          </div>
+
+          <div className="md:col-span-4">
+            <p className="font-mono-tech text-xs tracking-[0.22em] text-white uppercase">
+              Navigation
+            </p>
+            <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={item.href}
+                    className="text-sm text-[#A0A0A0] transition-colors hover:text-[#C5FF00]"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-3">
+            <p className="font-mono-tech text-xs tracking-[0.22em] text-white uppercase">
+              Enquiries
+            </p>
+            <p className="mt-3 text-sm text-[#A0A0A0]">
+              {BUSINESS_INFO.phonePlaceholder}
+            </p>
+            <p className="mt-1 text-sm text-[#A0A0A0]">
+              {BUSINESS_INFO.hoursPlaceholder}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-between gap-4 border-t border-white/10 pt-8 text-xs text-[#A0A0A0] sm:flex-row sm:items-center">
+          <p>
+            &copy; {new Date().getFullYear()} {BUSINESS_INFO.name}. All rights
+            reserved.
+          </p>
+          <p className="font-mono-tech text-[0.65rem] tracking-wider uppercase">
+            Demo stats, trainers, rates &amp; stock visuals are placeholders
+            until verified.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

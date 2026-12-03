@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #080808;
+  --bg-secondary: #151515;
+  --bg-elevated: #1c1c1c;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --accent: #c5ff00;
+  --accent-ink: #080808;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-padding-top: 5.5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Accessible Skip Link */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 9999;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.25rem;
+  border-radius: 2px;
+  transition: top 150ms ease-out;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* High-contrast focus ring per WCAG 2.4.7 & 1.4.11 */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Visually hidden utility keeping content accessible */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Nav link animated underline */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-block: 0.35rem;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link[aria-current="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Giant Outlined Typography helper */
+.text-stroke-white {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.82);
+  paint-order: stroke fill;
+}
+
+@media (min-width: 768px) {
+  .text-stroke-white {
+    -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.86);
+  }
+}
+
+.text-stroke-lime {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+}
+
+/* Native Modal Dialog transitions for Mobile Fullscreen Menu */
+dialog.mobile-nav-dialog {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  inset: 0;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition:
+    opacity 260ms ease-out,
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    display 260ms,
+    overlay 260ms;
+  transition-behavior: allow-discrete;
+}
+
+dialog.mobile-nav-dialog[open] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@starting-style {
+  dialog.mobile-nav-dialog[open] {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+dialog.mobile-nav-dialog::backdrop {
+  background: rgba(8, 8, 8, 0.92);
+}
+
+/* Button fill wipe interaction */
+.btn-wipe {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-wipe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--accent);
+  transform: translateY(102%);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-wipe:hover::before,
+.btn-wipe:focus-visible::before {
+  transform: translateY(0);
+}
+
+/* Subtle architectural grid texture */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Custom Cursor rules — disabled on touch / coarse pointers */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+/* Validation after interaction */
+.guha-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #ff5a5f;
+}
+
+.guha-input:is(:user-valid, .user-valid-fallback) {
+  border-color: rgba(197, 255, 0, 0.55);
+}
+
+/* Reduced motion guards */
+@media (prefers-reduced-motion: reduce) {
+  .nav-link::after,
+  .btn-wipe::before,
+  dialog.mobile-nav-dialog {
+    transition: none;
+  }
+}
+
+/* Forced Colors / High Contrast Mode support */
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .nav-link[aria-current="true"] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  .text-stroke-white,
+  .text-stroke-lime {
+    color: CanvasText;
+    -webkit-text-stroke: 0;
+  }
+}

@@ -28,7 +28,7 @@ function SplitOutlineWord({
           {/* Outlined base layer */}
           <span
             aria-hidden="true"
-            className={accent ? "text-stroke-lime" : "text-stroke-white"}
+            className={accent ? "text-stroke-accent" : "text-stroke-white"}
           >
             {char}
           </span>
@@ -36,7 +36,7 @@ function SplitOutlineWord({
           <span
             aria-hidden="true"
             className={`${fillClass} absolute inset-0 ${
-              accent ? "text-[#C5FF00]" : "text-white"
+              accent ? "text-accent" : "text-white"
             }`}
             style={{ clipPath: "inset(100% 0% 0% 0%)" }}
           >
@@ -399,12 +399,12 @@ export default function GiantTypographySection() {
           ref={finalRef}
           className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center will-change-transform"
         >
-          <p className="font-mono-tech mb-5 text-[0.68rem] tracking-[0.38em] text-[#C5FF00] uppercase sm:text-xs">
+          <p className="font-mono-tech mb-5 text-[0.68rem] tracking-[0.38em] text-accent uppercase sm:text-xs">
             GUHA FITNESS MANIFESTO
           </p>
           <p className="font-display max-w-5xl text-[clamp(2.85rem,7.5vw,7.4rem)] font-extrabold leading-[0.9] tracking-[-0.02em] text-white uppercase">
             GREATNESS IS EARNED.
-            <span className="mt-2 block text-[#C5FF00]">
+            <span className="mt-2 block text-accent">
               EVERY SINGLE DAY.
             </span>
           </p>
@@ -418,7 +418,7 @@ export default function GiantTypographySection() {
         >
           <div
             ref={progressBarRef}
-            className="h-full w-full origin-left scale-x-0 bg-[#C5FF00]"
+            className="h-full w-full origin-left scale-x-0 bg-accent"
           />
         </div>
       </div>

@@ -160,9 +160,9 @@ export default function CustomCursor() {
         ref={ringRef}
         className={`fixed top-0 left-0 flex items-center justify-center rounded-full transition-[width,height,background-color,border-color] duration-200 ease-out ${
           hasLabel
-            ? "h-20 w-20 border border-[#C5FF00] bg-[#C5FF00] text-[#080808] shadow-[0_0_24px_rgba(197,255,0,0.35)]"
+            ? "h-20 w-20 border border-accent bg-accent text-accent-ink shadow-[0_0_24px_var(--accent-glow)]"
             : isHoveringInteractive
-              ? "h-12 w-12 border border-[#C5FF00] bg-[#C5FF00]/12"
+              ? "h-12 w-12 border border-accent bg-accent/12"
               : "h-9 w-9 border border-white/55 bg-transparent"
         }`}
       >
@@ -176,7 +176,7 @@ export default function CustomCursor() {
       {/* Crisp Center Core Dot */}
       <div
         ref={dotRef}
-        className={`fixed top-0 left-0 rounded-full bg-[#C5FF00] transition-transform duration-150 ${
+        className={`fixed top-0 left-0 rounded-full bg-accent transition-transform duration-150 ${
           hasLabel
             ? "h-0 w-0 scale-0"
             : isHoveringInteractive

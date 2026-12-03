@@ -61,7 +61,7 @@ export default function MembershipSection() {
         {/* Section Header */}
         <div className="mb-16 flex flex-col justify-between gap-6 border-b border-white/10 pb-8 lg:mb-20 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono-tech mb-4 text-xs tracking-[0.28em] text-[#C5FF00] uppercase">
+            <p className="font-mono-tech mb-4 text-xs tracking-[0.28em] text-accent uppercase">
               06 / Memberships
             </p>
             <h2
@@ -69,7 +69,7 @@ export default function MembershipSection() {
               className="font-display text-[clamp(3rem,6.5vw,6.2rem)] font-extrabold leading-[0.86] tracking-[-0.025em] text-white uppercase"
             >
               COMMIT TO THE
-              <span className="block text-[#C5FF00]">WORK.</span>
+              <span className="block text-accent">WORK.</span>
             </h2>
           </div>
 
@@ -92,24 +92,24 @@ export default function MembershipSection() {
               key={plan.id}
               className={`plan-item group relative flex flex-col justify-between p-7 transition-colors duration-300 sm:p-8 ${
                 plan.featured
-                  ? "bg-[#080808] ring-1 ring-[#C5FF00]/60"
+                  ? "bg-[#080808] ring-1 ring-accent/60"
                   : "bg-[#080808]/85 hover:bg-[#080808]"
               }`}
             >
               {plan.featured && (
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[3px] bg-[#C5FF00]"
+                  className="absolute inset-x-0 top-0 h-[3px] bg-accent"
                 />
               )}
 
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="font-mono-tech text-xs tracking-[0.2em] text-[#C5FF00] uppercase">
+                  <span className="font-mono-tech text-xs tracking-[0.2em] text-accent uppercase">
                     {plan.duration}
                   </span>
                   {plan.featured && (
-                    <span className="font-mono-tech bg-[#C5FF00] px-2.5 py-0.5 text-[0.6rem] font-bold tracking-[0.18em] text-[#080808] uppercase">
+                    <span className="font-mono-tech bg-accent px-2.5 py-0.5 text-[0.6rem] font-bold tracking-[0.18em] text-accent-ink uppercase">
                       Full Year
                     </span>
                   )}
@@ -138,7 +138,7 @@ export default function MembershipSection() {
                     >
                       <Check
                         aria-hidden="true"
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#C5FF00]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-accent"
                       />
                       <span>{benefit}</span>
                     </li>
@@ -153,8 +153,8 @@ export default function MembershipSection() {
                   data-magnetic="true"
                   className={`group/cta inline-flex min-h-12 w-full items-center justify-between px-6 py-3.5 text-xs font-bold tracking-[0.2em] uppercase transition-all duration-300 ${
                     plan.featured
-                      ? "bg-[#C5FF00] text-[#080808] hover:bg-white"
-                      : "btn-wipe border border-white/25 text-white hover:border-[#C5FF00] hover:text-[#080808]"
+                      ? "bg-accent text-accent-ink hover:bg-white"
+                      : "btn-wipe border border-white/25 text-white hover:border-accent hover:text-accent-ink"
                   }`}
                 >
                   <span>Join Now</span>

@@ -49,7 +49,7 @@ export default function TrainersSection() {
         {/* Header */}
         <div className="mb-14 flex flex-col justify-between gap-6 border-b border-white/10 pb-8 lg:mb-20 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono-tech mb-4 text-xs tracking-[0.28em] text-[#C5FF00] uppercase">
+            <p className="font-mono-tech mb-4 text-xs tracking-[0.28em] text-accent uppercase">
               05 / Coaching Team
             </p>
             <h2
@@ -65,7 +65,7 @@ export default function TrainersSection() {
             <p className="text-sm leading-relaxed text-[#A0A0A0] sm:text-base">
               Hover or focus a portrait to preview coaching specialisations.
             </p>
-            <p className="font-mono-tech mt-2 inline-block border border-[#C5FF00]/40 bg-[#151515] px-3 py-1 text-[0.65rem] tracking-[0.18em] text-[#C5FF00] uppercase">
+            <p className="font-mono-tech mt-2 inline-block border border-accent/40 bg-[#151515] px-3 py-1 text-[0.65rem] tracking-[0.18em] text-accent uppercase">
               Demo Trainer Profiles — Replace with actual coach details
             </p>
           </div>
@@ -96,13 +96,13 @@ export default function TrainersSection() {
                 />
 
                 {/* Explicit Demo Label */}
-                <div className="absolute top-4 left-4 bg-[#080808]/85 px-3 py-1.5 font-mono-tech text-[0.62rem] tracking-[0.2em] text-[#C5FF00] uppercase backdrop-blur-sm">
+                <div className="absolute top-4 left-4 bg-[#080808]/85 px-3 py-1.5 font-mono-tech text-[0.62rem] tracking-[0.2em] text-accent uppercase backdrop-blur-sm">
                   Demo Profile · 0{index + 1}
                 </div>
 
                 {/* Hover / Focus Reveal Overlay (visible by default on touch screens) */}
                 <div className="absolute inset-x-0 bottom-0 p-6 transition-transform duration-500 ease-out sm:p-7">
-                  <p className="font-mono-tech text-[0.68rem] tracking-[0.2em] text-[#C5FF00] uppercase opacity-100 transition-all duration-300 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:translate-y-0 [@media(hover:hover)]:group-focus-within:opacity-100">
+                  <p className="font-mono-tech text-[0.68rem] tracking-[0.2em] text-accent uppercase opacity-100 transition-all duration-300 [@media(hover:hover)]:translate-y-2 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:translate-y-0 [@media(hover:hover)]:group-focus-within:opacity-100">
                     {trainer.specialisation}
                   </p>
                   <h3 className="font-display mt-1.5 text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl">

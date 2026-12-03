@@ -7,11 +7,11 @@ export default function Footer() {
         {/* Official Logo Lockup + Monumental Brand Wordmark */}
         <div className="flex flex-col items-start justify-between gap-8 border-b border-white/10 pb-12 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono-tech mb-4 text-xs tracking-[0.28em] text-[#C5FF00] uppercase">
+            <p className="font-mono-tech mb-4 text-xs tracking-[0.28em] text-accent uppercase">
               Built Not Born · Bengaluru
             </p>
             <p className="font-display text-[clamp(3.6rem,11vw,10.5rem)] font-extrabold leading-[0.82] tracking-[-0.03em] text-white uppercase">
-              GUHA <span className="text-[#C5FF00]">FITNESS</span>
+              GUHA <span className="text-accent">FITNESS</span>
             </p>
           </div>
           <img
@@ -45,7 +45,7 @@ export default function Footer() {
                 <li key={item.id}>
                   <a
                     href={item.href}
-                    className="text-sm text-[#A0A0A0] transition-colors hover:text-[#C5FF00]"
+                    className="text-sm text-[#A0A0A0] transition-colors hover:text-accent"
                   >
                     {item.label}
                   </a>

@@ -1,6 +1,6 @@
-/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[3].use[1]!./node_modules/next/dist/build/webpack/loaders/next-font-loader/index.js??ruleSet[1].rules[15].oneOf[3].use[2]!./node_modules/next/font/local/target.css?{"path":"src/app/layout.tsx","import":"","arguments":[{"src":[{"path":"../fonts/barlow-condensed-latin-600-normal.woff2","weight":"600","style":"normal"},{"path":"../fonts/barlow-condensed-latin-700-normal.woff2","weight":"700","style":"normal"},{"path":"../fonts/barlow-condensed-latin-800-normal.woff2","weight":"800","style":"normal"}],"variable":"--font-barlow-condensed","display":"swap"}],"variableName":"barlowCondensed"} ***!
-  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[3].use[1]!./node_modules/next/dist/build/webpack/loaders/next-font-loader/index.js??ruleSet[1].rules[15].oneOf[3].use[2]!./node_modules/next/font/local/target.css?{"path":"src\\app\\layout.tsx","import":"","arguments":[{"src":[{"path":"../fonts/barlow-condensed-latin-600-normal.woff2","weight":"600","style":"normal"},{"path":"../fonts/barlow-condensed-latin-700-normal.woff2","weight":"700","style":"normal"},{"path":"../fonts/barlow-condensed-latin-800-normal.woff2","weight":"800","style":"normal"}],"variable":"--font-barlow-condensed","display":"swap"}],"variableName":"barlowCondensed"} ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 @font-face {
 font-family: 'barlowCondensed';
 src: url(/_next/static/media/b506a7cac27c94c2-s.p.woff2) format('woff2');
@@ -28,9 +28,9 @@ font-style: normal;
 }.__variable_333b0a {--font-barlow-condensed: 'barlowCondensed', 'barlowCondensed Fallback'
 }
 
-/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[3].use[1]!./node_modules/next/dist/build/webpack/loaders/next-font-loader/index.js??ruleSet[1].rules[15].oneOf[3].use[2]!./node_modules/next/font/local/target.css?{"path":"src/app/layout.tsx","import":"","arguments":[{"src":[{"path":"../fonts/plus-jakarta-sans-latin-400-normal.woff2","weight":"400","style":"normal"},{"path":"../fonts/plus-jakarta-sans-latin-500-normal.woff2","weight":"500","style":"normal"},{"path":"../fonts/plus-jakarta-sans-latin-600-normal.woff2","weight":"600","style":"normal"},{"path":"../fonts/plus-jakarta-sans-latin-700-normal.woff2","weight":"700","style":"normal"}],"variable":"--font-plus-jakarta","display":"swap"}],"variableName":"plusJakarta"} ***!
-  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[3].use[1]!./node_modules/next/dist/build/webpack/loaders/next-font-loader/index.js??ruleSet[1].rules[15].oneOf[3].use[2]!./node_modules/next/font/local/target.css?{"path":"src\\app\\layout.tsx","import":"","arguments":[{"src":[{"path":"../fonts/plus-jakarta-sans-latin-400-normal.woff2","weight":"400","style":"normal"},{"path":"../fonts/plus-jakarta-sans-latin-500-normal.woff2","weight":"500","style":"normal"},{"path":"../fonts/plus-jakarta-sans-latin-600-normal.woff2","weight":"600","style":"normal"},{"path":"../fonts/plus-jakarta-sans-latin-700-normal.woff2","weight":"700","style":"normal"}],"variable":"--font-plus-jakarta","display":"swap"}],"variableName":"plusJakarta"} ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 @font-face {
 font-family: 'plusJakarta';
 src: url(/_next/static/media/220db345a102045d-s.p.woff2) format('woff2');
@@ -66,9 +66,9 @@ font-style: normal;
 }.__variable_3041f8 {--font-plus-jakarta: 'plusJakarta', 'plusJakarta Fallback'
 }
 
-/*!********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[3].use[1]!./node_modules/next/dist/build/webpack/loaders/next-font-loader/index.js??ruleSet[1].rules[15].oneOf[3].use[2]!./node_modules/next/font/local/target.css?{"path":"src/app/layout.tsx","import":"","arguments":[{"src":[{"path":"../fonts/jetbrains-mono-latin-400-normal.woff2","weight":"400","style":"normal"},{"path":"../fonts/jetbrains-mono-latin-500-normal.woff2","weight":"500","style":"normal"},{"path":"../fonts/jetbrains-mono-latin-700-normal.woff2","weight":"700","style":"normal"}],"variable":"--font-jetbrains-mono","display":"swap"}],"variableName":"jetbrainsMono"} ***!
-  \********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[15].oneOf[3].use[1]!./node_modules/next/dist/build/webpack/loaders/next-font-loader/index.js??ruleSet[1].rules[15].oneOf[3].use[2]!./node_modules/next/font/local/target.css?{"path":"src\\app\\layout.tsx","import":"","arguments":[{"src":[{"path":"../fonts/jetbrains-mono-latin-400-normal.woff2","weight":"400","style":"normal"},{"path":"../fonts/jetbrains-mono-latin-500-normal.woff2","weight":"500","style":"normal"},{"path":"../fonts/jetbrains-mono-latin-700-normal.woff2","weight":"700","style":"normal"}],"variable":"--font-jetbrains-mono","display":"swap"}],"variableName":"jetbrainsMono"} ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 @font-face {
 font-family: 'jetbrainsMono';
 src: url(/_next/static/media/db9d659a1acad1e2-s.p.woff2) format('woff2');
@@ -798,14 +798,17 @@ font-style: normal;
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
   }
-  .border-\[\#C5FF00\] {
-    border-color: #C5FF00;
-  }
-  .border-\[\#C5FF00\]\/40 {
-    border-color: color-mix(in oklab, #C5FF00 40%, transparent);
-  }
   .border-\[\#ff5a5f\] {
     border-color: #ff5a5f;
+  }
+  .border-accent {
+    border-color: var(--accent);
+  }
+  .border-accent\/40 {
+    border-color: var(--accent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--accent) 40%, transparent);
+    }
   }
   .border-white\/10 {
     border-color: color-mix(in srgb, #fff 10%, transparent);
@@ -867,11 +870,14 @@ font-style: normal;
   .bg-\[\#151515\]\/80 {
     background-color: color-mix(in oklab, #151515 80%, transparent);
   }
-  .bg-\[\#C5FF00\] {
-    background-color: #C5FF00;
+  .bg-accent {
+    background-color: var(--accent);
   }
-  .bg-\[\#C5FF00\]\/12 {
-    background-color: color-mix(in oklab, #C5FF00 12%, transparent);
+  .bg-accent\/12 {
+    background-color: var(--accent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--accent) 12%, transparent);
+    }
   }
   .bg-transparent {
     background-color: transparent;
@@ -1292,20 +1298,20 @@ font-style: normal;
   .whitespace-nowrap {
     white-space: nowrap;
   }
-  .text-\[\#080808\] {
-    color: #080808;
-  }
   .text-\[\#A0A0A0\] {
     color: #A0A0A0;
-  }
-  .text-\[\#C5FF00\] {
-    color: #C5FF00;
   }
   .text-\[\#D4D4D4\] {
     color: #D4D4D4;
   }
   .text-\[\#ff8a8e\] {
     color: #ff8a8e;
+  }
+  .text-accent {
+    color: var(--accent);
+  }
+  .text-accent-ink {
+    color: var(--accent-ink);
   }
   .text-white {
     color: var(--color-white);
@@ -1338,8 +1344,8 @@ font-style: normal;
   .opacity-100 {
     opacity: 100%;
   }
-  .shadow-\[0_0_24px_rgba\(197\,255\,0\,0\.35\)\] {
-    --tw-shadow: 0 0 24px var(--tw-shadow-color, rgba(197,255,0,0.35));
+  .shadow-\[0_0_24px_var\(--accent-glow\)\] {
+    --tw-shadow: 0 0 24px var(--tw-shadow-color, var(--accent-glow));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
   .ring {
@@ -1350,8 +1356,11 @@ font-style: normal;
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
-  .ring-\[\#C5FF00\]\/60 {
-    --tw-ring-color: color-mix(in oklab, #C5FF00 60%, transparent);
+  .ring-accent\/60 {
+    --tw-ring-color: var(--accent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-ring-color: color-mix(in oklab, var(--accent) 60%, transparent);
+    }
   }
   .brightness-\[0\.95\] {
     --tw-brightness: brightness(0.95);
@@ -1462,8 +1471,8 @@ font-style: normal;
       --tw-scale-z: 105%;
       scale: var(--tw-scale-x) var(--tw-scale-y);
     }
-    :is(:where(.group):hover .group-hover\:text-\[\#C5FF00\]) {
-      color: #C5FF00;
+    :is(:where(.group):hover .group-hover\:text-accent) {
+      color: var(--accent);
     }
     :is(:where(.group):hover .group-hover\:opacity-60) {
       opacity: 60%;
@@ -1488,17 +1497,17 @@ font-style: normal;
       translate: var(--tw-translate-x) var(--tw-translate-y);
     }
   }
-  .selection\:bg-\[\#C5FF00\] ::selection {
-    background-color: #C5FF00;
+  .selection\:bg-accent ::selection {
+    background-color: var(--accent);
   }
-  .selection\:bg-\[\#C5FF00\]::selection {
-    background-color: #C5FF00;
+  .selection\:bg-accent::selection {
+    background-color: var(--accent);
   }
-  .selection\:text-\[\#080808\] ::selection {
-    color: #080808;
+  .selection\:text-accent-ink ::selection {
+    color: var(--accent-ink);
   }
-  .selection\:text-\[\#080808\]::selection {
-    color: #080808;
+  .selection\:text-accent-ink::selection {
+    color: var(--accent-ink);
   }
   .placeholder\:text-\[\#6B6B6B\]::placeholder {
     color: #6B6B6B;
@@ -1516,8 +1525,8 @@ font-style: normal;
       --tw-scale-z: 105%;
       scale: var(--tw-scale-x) var(--tw-scale-y);
     }
-    .hover\:border-\[\#C5FF00\]:hover {
-      border-color: #C5FF00;
+    .hover\:border-accent:hover {
+      border-color: var(--accent);
     }
     .hover\:bg-\[\#1D1D1D\]:hover {
       background-color: #1D1D1D;
@@ -1525,24 +1534,24 @@ font-style: normal;
     .hover\:bg-\[\#080808\]:hover {
       background-color: #080808;
     }
-    .hover\:bg-\[\#C5FF00\]:hover {
-      background-color: #C5FF00;
+    .hover\:bg-accent:hover {
+      background-color: var(--accent);
     }
     .hover\:bg-white:hover {
       background-color: var(--color-white);
     }
-    .hover\:text-\[\#080808\]:hover {
-      color: #080808;
+    .hover\:text-accent:hover {
+      color: var(--accent);
     }
-    .hover\:text-\[\#C5FF00\]:hover {
-      color: #C5FF00;
+    .hover\:text-accent-ink:hover {
+      color: var(--accent-ink);
     }
     .hover\:text-white:hover {
       color: var(--color-white);
     }
   }
-  .focus\:border-\[\#C5FF00\]:focus {
-    border-color: #C5FF00;
+  .focus\:border-accent:focus {
+    border-color: var(--accent);
   }
   .focus-visible\:outline-2:focus-visible {
     outline-style: var(--tw-outline-style);
@@ -1840,8 +1849,13 @@ font-style: normal;
   --bg-elevated: #1c1c1c;
   --text-primary: #ffffff;
   --text-secondary: #a0a0a0;
-  --accent: #c5ff00;
+  --brand-yellow: #f7d844;
+  --accent: var(--brand-yellow);
   --accent-ink: #080808;
+  --accent-glow: var(--accent);
+  @supports (color: color-mix(in lab, red, red)) {
+    --accent-glow: color-mix(in srgb, var(--accent) 35%, transparent);
+  }
   --border-subtle: rgba(255, 255, 255, 0.12);
   --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
   --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
@@ -1938,7 +1952,7 @@ font-style: normal;
     -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.86);
   }
 }
-.text-stroke-lime {
+.text-stroke-accent {
   color: transparent;
   -webkit-text-stroke: 1.5px var(--accent);
 }
@@ -2008,7 +2022,10 @@ dialog.mobile-nav-dialog::backdrop {
   border-color: #ff5a5f;
 }
 .guha-input:is(:user-valid, .user-valid-fallback) {
-  border-color: rgba(197, 255, 0, 0.55);
+  border-color: var(--accent);
+  @supports (color: color-mix(in lab, red, red)) {
+    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .nav-link::after,
@@ -2027,7 +2044,7 @@ dialog.mobile-nav-dialog::backdrop {
     text-underline-offset: 6px;
   }
   .text-stroke-white,
-  .text-stroke-lime {
+  .text-stroke-accent {
     color: CanvasText;
     -webkit-text-stroke: 0;
   }
@@ -2395,4 +2412,3 @@ dialog.mobile-nav-dialog::backdrop {
     }
   }
 }
-

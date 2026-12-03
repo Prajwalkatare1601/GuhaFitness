@@ -97,7 +97,7 @@ export default function AboutSection() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Eyebrow */}
         <div className="about-reveal mb-8 flex items-center justify-between border-b border-white/10 pb-5">
-          <p className="font-mono-tech text-xs tracking-[0.28em] text-[#C5FF00] uppercase">
+          <p className="font-mono-tech text-xs tracking-[0.28em] text-accent uppercase">
             02 / About Guha Fitness
           </p>
           <p className="font-mono-tech hidden text-xs tracking-[0.22em] text-[#A0A0A0] uppercase sm:block">
@@ -153,7 +153,7 @@ export default function AboutSection() {
                     <p
                       data-target={stat.targetNumber}
                       data-suffix={stat.suffix}
-                      className="font-display text-5xl font-extrabold leading-none tracking-tight text-[#C5FF00] sm:text-6xl"
+                      className="font-display text-5xl font-extrabold leading-none tracking-tight text-accent sm:text-6xl"
                     >
                       {stat.targetNumber < 10
                         ? `0${stat.targetNumber}${stat.suffix}`
@@ -174,7 +174,7 @@ export default function AboutSection() {
               <a
                 href="#programs"
                 data-magnetic="true"
-                className="group inline-flex min-h-12 items-center gap-3 border border-white/25 px-7 py-3.5 text-xs font-bold tracking-[0.2em] text-white uppercase transition-all duration-300 hover:border-[#C5FF00] hover:bg-[#C5FF00] hover:text-[#080808]"
+                className="group inline-flex min-h-12 items-center gap-3 border border-white/25 px-7 py-3.5 text-xs font-bold tracking-[0.2em] text-white uppercase transition-all duration-300 hover:border-accent hover:bg-accent hover:text-accent-ink"
               >
                 <span>Explore Training Disciplines</span>
                 <ArrowUpRight
@@ -206,7 +206,7 @@ export default function AboutSection() {
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080808]/90 via-transparent to-transparent"
               />
               <div className="absolute inset-x-0 bottom-0 p-6">
-                <p className="font-mono-tech text-[0.68rem] tracking-[0.22em] text-[#C5FF00] uppercase">
+                <p className="font-mono-tech text-[0.68rem] tracking-[0.22em] text-accent uppercase">
                   VISL Layout · Talaghattapura
                 </p>
                 <p className="mt-1 text-sm text-[#D4D4D4]">

@@ -95,7 +95,7 @@ export default function Navbar() {
             />
             <span className="flex flex-col leading-none">
               <span className="font-display whitespace-nowrap text-xl font-bold tracking-[0.06em] text-white sm:text-[1.7rem] sm:tracking-[0.08em]">
-                GUHA <span className="text-[#C5FF00]">FITNESS</span>
+                GUHA <span className="text-accent">FITNESS</span>
               </span>
               <span className="font-mono-tech text-[0.55rem] tracking-[0.26em] text-[#A0A0A0] uppercase sm:text-[0.6rem] sm:tracking-[0.28em]">
                 Bengaluru
@@ -131,7 +131,7 @@ export default function Navbar() {
             <a
               href="#memberships"
               data-magnetic="true"
-              className="group inline-flex items-center gap-2 bg-[#C5FF00] px-5 py-2.5 text-xs font-bold tracking-[0.18em] text-[#080808] uppercase transition-all duration-300 hover:bg-white"
+              className="group inline-flex items-center gap-2 bg-accent px-5 py-2.5 text-xs font-bold tracking-[0.18em] text-accent-ink uppercase transition-all duration-300 hover:bg-white"
             >
               <span>Join Now</span>
               <ArrowUpRight
@@ -145,7 +145,7 @@ export default function Navbar() {
           <div className="flex shrink-0 items-center gap-2.5 lg:hidden">
             <a
               href="#memberships"
-              className="whitespace-nowrap bg-[#C5FF00] px-3 py-2 text-[0.65rem] font-bold tracking-[0.14em] text-[#080808] uppercase sm:px-3.5 sm:text-[0.7rem]"
+              className="whitespace-nowrap bg-accent px-3 py-2 text-[0.65rem] font-bold tracking-[0.14em] text-accent-ink uppercase sm:px-3.5 sm:text-[0.7rem]"
             >
               Join Now
             </a>
@@ -156,7 +156,7 @@ export default function Navbar() {
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-dialog"
-              className="inline-flex h-11 w-11 items-center justify-center border border-white/20 bg-[#151515]/80 text-white transition-colors hover:border-[#C5FF00] hover:text-[#C5FF00]"
+              className="inline-flex h-11 w-11 items-center justify-center border border-white/20 bg-[#151515]/80 text-white transition-colors hover:border-accent hover:text-accent"
             >
               <Menu aria-hidden="true" className="h-5 w-5" />
             </button>
@@ -192,7 +192,7 @@ export default function Navbar() {
               autoFocus
               onClick={closeMobileMenu}
               aria-label="Close navigation menu"
-              className="inline-flex h-11 items-center gap-2 border border-white/20 bg-[#151515] px-4 text-xs font-semibold tracking-[0.18em] text-white uppercase transition-colors hover:border-[#C5FF00] hover:text-[#C5FF00]"
+              className="inline-flex h-11 items-center gap-2 border border-white/20 bg-[#151515] px-4 text-xs font-semibold tracking-[0.18em] text-white uppercase transition-colors hover:border-accent hover:text-accent"
             >
               <span>Close</span>
               <X aria-hidden="true" className="h-4 w-4" />
@@ -212,10 +212,10 @@ export default function Navbar() {
                     }}
                     className="group flex items-baseline gap-4 py-1.5"
                   >
-                    <span className="font-mono-tech text-xs text-[#C5FF00]">
+                    <span className="font-mono-tech text-xs text-accent">
                       0{idx + 1}
                     </span>
-                    <span className="font-display text-5xl font-bold tracking-tight text-white uppercase transition-colors group-hover:text-[#C5FF00] sm:text-6xl">
+                    <span className="font-display text-5xl font-bold tracking-tight text-white uppercase transition-colors group-hover:text-accent sm:text-6xl">
                       {item.label}
                     </span>
                   </a>
@@ -238,7 +238,7 @@ export default function Navbar() {
                 e.preventDefault();
                 handleMobileNavClick("#memberships");
               }}
-              className="inline-flex items-center justify-center gap-2 bg-[#C5FF00] px-6 py-4 text-xs font-bold tracking-[0.2em] text-[#080808] uppercase"
+              className="inline-flex items-center justify-center gap-2 bg-accent px-6 py-4 text-xs font-bold tracking-[0.2em] text-accent-ink uppercase"
             >
               <span>Join Now</span>
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />

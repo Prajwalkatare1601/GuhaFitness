@@ -139,7 +139,7 @@ export default function ContactSection() {
 
         {/* Section Header */}
         <div className="mb-16 border-b border-white/10 pb-8 lg:mb-20">
-          <p className="font-mono-tech mb-4 text-xs tracking-[0.28em] text-[#C5FF00] uppercase">
+          <p className="font-mono-tech mb-4 text-xs tracking-[0.28em] text-accent uppercase">
             07 / Location &amp; Contact
           </p>
           <h2
@@ -168,7 +168,7 @@ export default function ContactSection() {
             {/* Contact Placeholders */}
             <div className="grid grid-cols-1 gap-6 border-y border-white/10 py-7 sm:grid-cols-2">
               <div>
-                <p className="font-mono-tech flex items-center gap-2 text-[0.68rem] tracking-[0.22em] text-[#C5FF00] uppercase">
+                <p className="font-mono-tech flex items-center gap-2 text-[0.68rem] tracking-[0.22em] text-accent uppercase">
                   <Phone aria-hidden="true" className="h-3.5 w-3.5" />
                   <span>Phone</span>
                 </p>
@@ -178,7 +178,7 @@ export default function ContactSection() {
               </div>
 
               <div>
-                <p className="font-mono-tech flex items-center gap-2 text-[0.68rem] tracking-[0.22em] text-[#C5FF00] uppercase">
+                <p className="font-mono-tech flex items-center gap-2 text-[0.68rem] tracking-[0.22em] text-accent uppercase">
                   <Clock aria-hidden="true" className="h-3.5 w-3.5" />
                   <span>Opening Hours</span>
                 </p>
@@ -195,7 +195,7 @@ export default function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-magnetic="true"
-                className="group inline-flex min-h-12 items-center gap-3 bg-[#C5FF00] px-6 py-3.5 text-xs font-bold tracking-[0.18em] text-[#080808] uppercase transition-all duration-300 hover:bg-white"
+                className="group inline-flex min-h-12 items-center gap-3 bg-accent px-6 py-3.5 text-xs font-bold tracking-[0.18em] text-accent-ink uppercase transition-all duration-300 hover:bg-white"
               >
                 <MessageCircle aria-hidden="true" className="h-4 w-4" />
                 <span>WhatsApp Enquiry (Placeholder)</span>
@@ -210,7 +210,7 @@ export default function ContactSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-magnetic="true"
-                className="btn-wipe inline-flex min-h-12 items-center gap-3 border border-white/25 px-6 py-3.5 text-xs font-bold tracking-[0.18em] text-white uppercase transition-colors duration-300 hover:border-[#C5FF00] hover:text-[#080808]"
+                className="btn-wipe inline-flex min-h-12 items-center gap-3 border border-white/25 px-6 py-3.5 text-xs font-bold tracking-[0.18em] text-white uppercase transition-colors duration-300 hover:border-accent hover:text-accent-ink"
               >
                 <Navigation aria-hidden="true" className="h-4 w-4" />
                 <span>Get Directions</span>
@@ -221,7 +221,7 @@ export default function ContactSection() {
             <div className="bg-architectural-grid relative overflow-hidden border border-white/10 bg-[#151515] p-6 sm:p-8">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="font-mono-tech inline-flex items-center gap-2 text-[0.65rem] tracking-[0.22em] text-[#C5FF00] uppercase">
+                  <span className="font-mono-tech inline-flex items-center gap-2 text-[0.65rem] tracking-[0.22em] text-accent uppercase">
                     <MapPin aria-hidden="true" className="h-3.5 w-3.5" />
                     Google Maps Embed Placeholder
                   </span>
@@ -248,7 +248,7 @@ export default function ContactSection() {
                   href={BUSINESS_INFO.googleMapsSearchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="shrink-0 font-mono-tech text-[0.68rem] tracking-[0.16em] text-[#C5FF00] underline underline-offset-4 uppercase hover:text-white"
+                  className="shrink-0 font-mono-tech text-[0.68rem] tracking-[0.16em] text-accent underline underline-offset-4 uppercase hover:text-white"
                 >
                   Open Maps
                 </a>
@@ -259,7 +259,7 @@ export default function ContactSection() {
           {/* Right Column: Accessible Membership & Visit Enquiry Form */}
           <div className="lg:col-span-6">
             <div className="bg-[#151515] p-7 sm:p-10">
-              <p className="font-mono-tech text-[0.7rem] tracking-[0.24em] text-[#C5FF00] uppercase">
+              <p className="font-mono-tech text-[0.7rem] tracking-[0.24em] text-accent uppercase">
                 Book a Studio Visit / Enquire
               </p>
               <h3 className="font-display mt-2 text-3xl font-extrabold tracking-tight text-white uppercase sm:text-4xl">
@@ -270,11 +270,11 @@ export default function ContactSection() {
               </p>
 
               {submitted ? (
-                <div className="mt-8 border border-[#C5FF00]/40 bg-[#080808] p-6">
+                <div className="mt-8 border border-accent/40 bg-[#080808] p-6">
                   <div className="flex items-start gap-3">
                     <CheckCircle2
                       aria-hidden="true"
-                      className="mt-0.5 h-5 w-5 shrink-0 text-[#C5FF00]"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-accent"
                     />
                     <div>
                       <h4 className="font-display text-2xl font-bold tracking-wide text-white uppercase">
@@ -283,7 +283,7 @@ export default function ContactSection() {
                       <p className="mt-2 text-sm leading-relaxed text-[#D4D4D4]">
                         Thank you, <strong className="text-white">{name}</strong>.
                         Your enquiry for{" "}
-                        <strong className="text-[#C5FF00]">{interest}</strong>{" "}
+                        <strong className="text-accent">{interest}</strong>{" "}
                         is ready. Connect a form handler or CRM endpoint to send
                         live notifications.
                       </p>
@@ -298,7 +298,7 @@ export default function ContactSection() {
                           setErrors({});
                           setTouched({});
                         }}
-                        className="mt-5 border border-white/25 px-4 py-2 font-mono-tech text-[0.68rem] tracking-[0.18em] text-white uppercase transition-colors hover:border-[#C5FF00] hover:text-[#C5FF00]"
+                        className="mt-5 border border-white/25 px-4 py-2 font-mono-tech text-[0.68rem] tracking-[0.18em] text-white uppercase transition-colors hover:border-accent hover:text-accent"
                       >
                         Send Another Enquiry
                       </button>
@@ -317,7 +317,7 @@ export default function ContactSection() {
                       htmlFor="enquiry-name"
                       className="mb-2 block font-mono-tech text-xs tracking-[0.18em] text-white uppercase"
                     >
-                      Full Name <span aria-hidden="true" className="text-[#C5FF00]">*</span>
+                      Full Name <span aria-hidden="true" className="text-accent">*</span>
                     </label>
                     <input
                       ref={nameRef}
@@ -339,7 +339,7 @@ export default function ContactSection() {
                       className={`guha-input min-h-12 w-full border bg-[#080808] px-4 py-3 text-base text-white placeholder:text-[#6B6B6B] ${
                         errors.name
                           ? "user-invalid-fallback border-[#ff5a5f]"
-                          : "border-white/20 focus:border-[#C5FF00]"
+                          : "border-white/20 focus:border-accent"
                       }`}
                       placeholder="Your name"
                     />
@@ -362,7 +362,7 @@ export default function ContactSection() {
                         className="mb-2 block font-mono-tech text-xs tracking-[0.18em] text-white uppercase"
                       >
                         Phone / WhatsApp{" "}
-                        <span aria-hidden="true" className="text-[#C5FF00]">*</span>
+                        <span aria-hidden="true" className="text-accent">*</span>
                       </label>
                       <input
                         ref={phoneRef}
@@ -385,7 +385,7 @@ export default function ContactSection() {
                         className={`guha-input min-h-12 w-full border bg-[#080808] px-4 py-3 text-base text-white placeholder:text-[#6B6B6B] ${
                           errors.phone
                             ? "user-invalid-fallback border-[#ff5a5f]"
-                            : "border-white/20 focus:border-[#C5FF00]"
+                            : "border-white/20 focus:border-accent"
                         }`}
                         placeholder="+91 98XXX XXXXX"
                       />
@@ -429,7 +429,7 @@ export default function ContactSection() {
                         className={`guha-input min-h-12 w-full border bg-[#080808] px-4 py-3 text-base text-white placeholder:text-[#6B6B6B] ${
                           errors.email
                             ? "user-invalid-fallback border-[#ff5a5f]"
-                            : "border-white/20 focus:border-[#C5FF00]"
+                            : "border-white/20 focus:border-accent"
                         }`}
                         placeholder="you@example.com"
                       />
@@ -458,7 +458,7 @@ export default function ContactSection() {
                       name="interest"
                       value={interest}
                       onChange={(e) => setInterest(e.target.value)}
-                      className="min-h-12 w-full border border-white/20 bg-[#080808] px-4 py-3 text-base text-white focus:border-[#C5FF00]"
+                      className="min-h-12 w-full border border-white/20 bg-[#080808] px-4 py-3 text-base text-white focus:border-accent"
                     >
                       <optgroup label="Membership Plans">
                         {MEMBERSHIP_PLANS.map((plan) => (
@@ -500,7 +500,7 @@ export default function ContactSection() {
                       rows={3}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full border border-white/20 bg-[#080808] px-4 py-3 text-base text-white placeholder:text-[#6B6B6B] focus:border-[#C5FF00]"
+                      className="w-full border border-white/20 bg-[#080808] px-4 py-3 text-base text-white placeholder:text-[#6B6B6B] focus:border-accent"
                       placeholder="Tell us your goals or when you plan to visit Talaghattapura..."
                     />
                   </div>
@@ -508,7 +508,7 @@ export default function ContactSection() {
                   <button
                     type="submit"
                     data-magnetic="true"
-                    className="group inline-flex min-h-13 w-full items-center justify-center gap-3 bg-[#C5FF00] px-7 py-4 text-xs font-bold tracking-[0.22em] text-[#080808] uppercase transition-all duration-300 hover:bg-white"
+                    className="group inline-flex min-h-13 w-full items-center justify-center gap-3 bg-accent px-7 py-4 text-xs font-bold tracking-[0.22em] text-accent-ink uppercase transition-all duration-300 hover:bg-white"
                   >
                     <span>Submit Enquiry</span>
                     <ArrowUpRight

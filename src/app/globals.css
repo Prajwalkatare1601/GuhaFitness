@@ -7,12 +7,20 @@
   --bg-elevated: #1c1c1c;
   --text-primary: #ffffff;
   --text-secondary: #a0a0a0;
-  --accent: #c5ff00;
+  /* Exact yellow/gold extracted from public/images/guha-fitness-logo.svg */
+  --brand-yellow: #f7d844;
+  --accent: var(--brand-yellow);
   --accent-ink: #080808;
+  --accent-glow: color-mix(in srgb, var(--accent) 35%, transparent);
   --border-subtle: rgba(255, 255, 255, 0.12);
   --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
   --font-sans: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
 }
 
 @layer base {
@@ -125,7 +133,7 @@
   }
 }
 
-.text-stroke-lime {
+.text-stroke-accent {
   color: transparent;
   -webkit-text-stroke: 1.5px var(--accent);
 }
@@ -200,6 +208,7 @@ dialog.mobile-nav-dialog::backdrop {
 
 /* Custom Cursor rules — disabled on touch / coarse pointers */
 @media (hover: hover) and (pointer: fine) {
+
   body.has-custom-cursor,
   body.has-custom-cursor a,
   body.has-custom-cursor button {
@@ -213,11 +222,12 @@ dialog.mobile-nav-dialog::backdrop {
 }
 
 .guha-input:is(:user-valid, .user-valid-fallback) {
-  border-color: rgba(197, 255, 0, 0.55);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
 /* Reduced motion guards */
 @media (prefers-reduced-motion: reduce) {
+
   .nav-link::after,
   .btn-wipe::before,
   dialog.mobile-nav-dialog {
@@ -238,7 +248,7 @@ dialog.mobile-nav-dialog::backdrop {
   }
 
   .text-stroke-white,
-  .text-stroke-lime {
+  .text-stroke-accent {
     color: CanvasText;
     -webkit-text-stroke: 0;
   }

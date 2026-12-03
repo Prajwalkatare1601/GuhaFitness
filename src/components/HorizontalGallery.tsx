@@ -88,7 +88,7 @@ export default function HorizontalGallery() {
         {/* Header Bar */}
         <div className="mx-auto mb-10 flex w-full max-w-[1440px] flex-col justify-between gap-4 px-5 sm:px-8 lg:mb-10 lg:flex-row lg:items-end lg:px-12">
           <div>
-            <p className="font-mono-tech mb-2 text-xs tracking-[0.28em] text-[#C5FF00] uppercase">
+            <p className="font-mono-tech mb-2 text-xs tracking-[0.28em] text-accent uppercase">
               04 / Inside The Space
             </p>
             <h2
@@ -137,7 +137,7 @@ export default function HorizontalGallery() {
                 <figcaption className="flex flex-col justify-between gap-2 border-t border-white/10 p-5 sm:flex-row sm:items-end sm:p-6">
                   <div>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono-tech text-xs text-[#C5FF00]">
+                      <span className="font-mono-tech text-xs text-accent">
                         {frame.index}
                       </span>
                       <span className="font-mono-tech text-[0.68rem] tracking-[0.2em] text-[#A0A0A0] uppercase">

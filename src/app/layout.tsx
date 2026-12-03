@@ -107,7 +107,7 @@ export default function RootLayout({
       lang="en"
       className={`${barlowCondensed.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-[#080808] text-white antialiased selection:bg-[#C5FF00] selection:text-[#080808]">
+      <body className="bg-[#080808] text-white antialiased selection:bg-accent selection:text-accent-ink">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

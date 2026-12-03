@@ -65,7 +65,7 @@ export default function ProgramsSection() {
         {/* Section Header */}
         <div className="mb-16 flex flex-col justify-between gap-6 border-b border-white/10 pb-10 lg:mb-24 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono-tech mb-4 text-xs tracking-[0.28em] text-[#C5FF00] uppercase">
+            <p className="font-mono-tech mb-4 text-xs tracking-[0.28em] text-accent uppercase">
               03 / Training Programs
             </p>
             <h2
@@ -113,7 +113,7 @@ export default function ProgramsSection() {
                       className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080808]/75 via-transparent to-transparent transition-opacity duration-500 group-hover:opacity-60"
                     />
                   </div>
-                  <div className="absolute top-4 left-4 bg-[#080808]/80 px-3 py-1.5 font-mono-tech text-[0.68rem] tracking-[0.22em] text-[#C5FF00] backdrop-blur-sm">
+                  <div className="absolute top-4 left-4 bg-[#080808]/80 px-3 py-1.5 font-mono-tech text-[0.68rem] tracking-[0.22em] text-accent backdrop-blur-sm">
                     {program.index} / 06
                   </div>
                 </div>
@@ -124,10 +124,10 @@ export default function ProgramsSection() {
                     reversed ? "lg:order-1 lg:pr-8" : "lg:order-2 lg:pl-8"
                   }`}
                 >
-                  <p className="font-mono-tech text-xs tracking-[0.26em] text-[#C5FF00] uppercase">
+                  <p className="font-mono-tech text-xs tracking-[0.26em] text-accent uppercase">
                     {program.tagline}
                   </p>
-                  <h3 className="font-display mt-3 text-[clamp(2.5rem,5vw,4.5rem)] font-extrabold leading-[0.88] tracking-[-0.02em] text-white uppercase transition-colors duration-300 group-hover:text-[#C5FF00]">
+                  <h3 className="font-display mt-3 text-[clamp(2.5rem,5vw,4.5rem)] font-extrabold leading-[0.88] tracking-[-0.02em] text-white uppercase transition-colors duration-300 group-hover:text-accent">
                     {program.title}
                   </h3>
                   <p className="mt-5 max-w-xl text-base leading-relaxed text-[#A0A0A0] sm:text-lg">
@@ -146,7 +146,7 @@ export default function ProgramsSection() {
                       >
                         <span
                           aria-hidden="true"
-                          className="h-1.5 w-1.5 bg-[#C5FF00]"
+                          className="h-1.5 w-1.5 bg-accent"
                         />
                         {focus}
                       </li>
@@ -158,7 +158,7 @@ export default function ProgramsSection() {
                       type="button"
                       onClick={() => handleExploreProgram(program.title)}
                       data-magnetic="true"
-                      className="btn-wipe group/btn inline-flex min-h-12 items-center gap-3 border border-white/25 px-6 py-3 text-xs font-bold tracking-[0.2em] text-white uppercase transition-colors duration-300 hover:border-[#C5FF00] hover:text-[#080808]"
+                      className="btn-wipe group/btn inline-flex min-h-12 items-center gap-3 border border-white/25 px-6 py-3 text-xs font-bold tracking-[0.2em] text-white uppercase transition-colors duration-300 hover:border-accent hover:text-accent-ink"
                     >
                       <span>Explore {program.title}</span>
                       <ArrowUpRight

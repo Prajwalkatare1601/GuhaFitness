@@ -36,7 +36,7 @@ export default function Navbar() {
           setActiveId(visible[0].target.id);
         }
       },
-      { rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
+      { rootMargin: "-30% 0px -55% 0px", threshold: [0.01, 0.1, 0.35, 0.6] }
     );
 
     sections.forEach((sec) => observer.observe(sec));

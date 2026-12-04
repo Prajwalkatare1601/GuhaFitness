@@ -75,6 +75,7 @@ export const BUSINESS_INFO = {
 
 export const NAV_ITEMS: NavItem[] = [
   { id: "home", label: "Home", href: "#home" },
+  { id: "gallery", label: "GALLERY", href: "#gallery" },
   { id: "about", label: "About", href: "#about" },
   { id: "programs", label: "Programs", href: "#programs" },
   { id: "trainers", label: "Trainers", href: "#trainers" },

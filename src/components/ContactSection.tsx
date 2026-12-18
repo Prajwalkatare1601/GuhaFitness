@@ -16,11 +16,11 @@ export default function ContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="scroll-mt-20 border-t border-white/10 bg-[#080808] py-24 sm:py-32 lg:py-40"
+      className="scroll-mt-20 border-t border-white/10 bg-[#080808] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
-        <div className="mb-16 border-b border-white/10 pb-8 lg:mb-20">
+        <div className="mb-10 border-b border-white/10 pb-6 lg:mb-12">
           <p className="font-mono-tech mb-4 text-xs tracking-[0.28em] text-accent uppercase">
             07 / Location &amp; Contact
           </p>
@@ -35,7 +35,7 @@ export default function ContactSection() {
 
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Left Column: Address, Timings, Action Buttons & Location Card */}
-          <div className="space-y-10 lg:col-span-6">
+          <div className="order-2 space-y-10 lg:order-1 lg:col-span-6">
             <div>
               <h3 className="font-display text-3xl font-bold tracking-wide text-white uppercase">
                 {BUSINESS_INFO.name}
@@ -134,7 +134,7 @@ export default function ContactSection() {
               </a>
             </div>
 
-            {/* Location Card */}
+            {/* Location Card & Map Embed */}
             <div className="bg-architectural-grid relative overflow-hidden border border-white/10 bg-[#151515] p-6 sm:p-8">
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -154,7 +154,18 @@ export default function ContactSection() {
                 </span>
               </div>
 
-              <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5 text-xs text-[#A0A0A0]">
+              <div className="mt-5 overflow-hidden border border-white/10 bg-[#080808]">
+                <iframe
+                  title="GUHA FITNESS location on Google Maps"
+                  src={BUSINESS_INFO.googleMapsEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                  className="h-60 w-full border-0 sm:h-64"
+                />
+              </div>
+
+              <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-5 text-xs text-[#A0A0A0]">
                 <p>Biggest Warehouse Gym in Kanakapura Main Road.</p>
                 <a
                   href={BUSINESS_INFO.googleMapsSearchUrl}
@@ -169,7 +180,7 @@ export default function ContactSection() {
           </div>
 
           {/* Right Column: Join Membership / Book Free Trial Form */}
-          <div className="lg:col-span-6">
+          <div className="order-1 lg:order-2 lg:col-span-6">
             <RegistrationForm defaultExpandedOptional={false} />
           </div>
         </div>

@@ -118,7 +118,7 @@ export default function HeroSection() {
       id="home"
       ref={sectionRef}
       aria-label="GUHA FITNESS Hero"
-      className="relative flex min-h-[100svh] w-full items-end overflow-hidden bg-[#080808] lg:h-[100vh]"
+      className="relative flex min-h-[calc(100svh-72px)] w-full items-end overflow-hidden bg-[#080808] sm:min-h-[calc(100svh-76px)] lg:min-h-[calc(100vh-82px)]"
     >
       {/* Full-Bleed Edge-to-Edge Background Video */}
       {/* TEMPORARY STOCK HERO VIDEO PLACEHOLDER: Replace public/videos/guha-hero.{mp4,webm} — see public/videos/README.md */}
@@ -161,7 +161,7 @@ export default function HeroSection() {
       />
 
       {/* Hero Foreground Content */}
-      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-col justify-end px-5 pt-28 pb-12 sm:px-8 sm:pb-16 lg:px-12 lg:pb-16">
+      <div className="relative z-20 mx-auto flex w-full max-w-[1440px] flex-col justify-end px-5 pt-8 pb-10 sm:px-8 sm:pt-10 sm:pb-12 lg:px-12 lg:pt-12 lg:pb-12">
         <div className="max-w-5xl">
           {/* Small Label */}
           <div className="hero-fade mb-5 flex items-center gap-3">

@@ -1,9 +1,4 @@
-{"timestamp":"00:00:01.609","source":"Server","level":"LOG","message":""}
-{"timestamp":"00:00:07.227","source":"Server","level":"LOG","message":"○ Compiling /page ..."}
-{"timestamp":"00:00:10.859","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:29.675","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:32.828","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:33.029","source":"Browser","level":"WARN","message":"Image with src \"/images/program-weightloss.webp\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\"eager\"` property if this image is above the fold.\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading"}
-{"timestamp":"00:00:33.056","source":"Server","level":"WARN","message":"[browser] \"\\u001b[33mImage with src \\\"/images/program-weightloss.webp\\\" was detected as the Largest Contentful Paint (LCP). Please add the `loading=\\\"eager\\\"` property if this image is above the fold.\\nRead more: https://nextjs.org/docs/app/api-reference/components/image#loading\\u001b[39m\""}
-{"timestamp":"00:01:33.244","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:01:55.589","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:00:08.531","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:12.887","source":"Server","level":"LOG","message":"○ Compiling /page ..."}
+{"timestamp":"00:01:45.406","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:04:21.634","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}

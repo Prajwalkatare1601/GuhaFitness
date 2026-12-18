@@ -47,7 +47,7 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
       const destination = document.querySelector(hash);
       if (destination) {
         event.preventDefault();
-        lenis.scrollTo(destination as HTMLElement, { offset: -20 });
+        lenis.scrollTo(destination as HTMLElement, { offset: -80 });
       }
     };
 

@@ -96,7 +96,9 @@ export const BUSINESS_INFO = {
   fullAddress:
     "#58/59, VISL Layout, Talaghattapura, Kanakapura Main Road, Bengaluru, Karnataka 560109",
   googleMapsSearchUrl:
-    "https://www.google.com/maps/search/?api=1&query=58%2F59+VISL+Layout+Talaghattapura+Kanakapura+Main+Road+Bengaluru+Karnataka+560109",
+    "https://www.google.com/maps/place/Guha+fitness/@12.8676599,77.5319246,192m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3bae41f5f3cee1c1:0x4f3c842a543f6200!8m2!3d12.8676586!4d77.5325683!16s%2Fg%2F11xw6s0qxj?entry=ttu",
+  googleMapsEmbedUrl:
+    "https://www.google.com/maps?q=12.8676586,77.5325683+(Guha+fitness)&hl=en&z=18&output=embed",
   phoneDisplay: "+91 77605 33112",
   phoneRaw: "7760533112",
   phoneHref: "tel:+917760533112",

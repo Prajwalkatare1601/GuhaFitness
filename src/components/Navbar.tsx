@@ -27,20 +27,47 @@ export default function Navbar() {
 
     if (sections.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      { rootMargin: "-30% 0px -55% 0px", threshold: [0.01, 0.1, 0.35, 0.6] }
-    );
+    let rafId = 0;
 
-    sections.forEach((sec) => observer.observe(sec));
-    return () => observer.disconnect();
+    const updateActiveSection = () => {
+      rafId = 0;
+      const scrollBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40;
+
+      if (scrollBottom) {
+        setActiveId(sections[sections.length - 1].id);
+        return;
+      }
+
+      const triggerY = Math.min(window.innerHeight * 0.35, 260);
+      let currentId = sections[0].id;
+
+      for (const section of sections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          currentId = section.id;
+        }
+      }
+
+      setActiveId(currentId);
+    };
+
+    const onScrollOrResize = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateActiveSection);
+      }
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", onScrollOrResize, { passive: true });
+    window.addEventListener("resize", onScrollOrResize, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+    };
   }, []);
 
   const openMobileMenu = () => {
@@ -73,10 +100,8 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-[#080808]/90 backdrop-blur-md border-b border-white/10 py-3.5"
-            : "bg-gradient-to-b from-[#080808]/85 via-[#080808]/40 to-transparent py-5 lg:py-6"
+        className={`fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#080808] transition-all duration-300 ${
+          scrolled ? "py-3.5" : "py-4 lg:py-5"
         }`}
       >
         <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
@@ -113,10 +138,11 @@ export default function Navbar() {
                     <li key={item.id}>
                       <a
                         href={item.href}
+                        onClick={() => setActiveId(item.id)}
                         aria-current={isActive ? "true" : undefined}
                         className={`nav-link text-xs font-semibold tracking-[0.2em] uppercase transition-colors duration-200 ${
                           isActive
-                            ? "text-white"
+                            ? "text-accent"
                             : "text-[#A0A0A0] hover:text-white"
                         }`}
                       >
@@ -202,25 +228,34 @@ export default function Navbar() {
           {/* Primary Links */}
           <nav aria-label="Mobile Primary" className="my-auto py-8">
             <ul className="flex flex-col gap-3">
-              {NAV_ITEMS.map((item, idx) => (
-                <li key={item.id}>
-                  <a
-                    href={item.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleMobileNavClick(item.href);
-                    }}
-                    className="group flex items-baseline gap-4 py-1.5"
-                  >
-                    <span className="font-mono-tech text-xs text-accent">
-                      0{idx + 1}
-                    </span>
-                    <span className="font-display text-5xl font-bold tracking-tight text-white uppercase transition-colors group-hover:text-accent sm:text-6xl">
-                      {item.label}
-                    </span>
-                  </a>
-                </li>
-              ))}
+              {NAV_ITEMS.map((item, idx) => {
+                const isActive = activeId === item.id;
+                return (
+                  <li key={item.id}>
+                    <a
+                      href={item.href}
+                      aria-current={isActive ? "true" : undefined}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setActiveId(item.id);
+                        handleMobileNavClick(item.href);
+                      }}
+                      className="group flex items-baseline gap-4 py-1.5"
+                    >
+                      <span className="font-mono-tech text-xs text-accent">
+                        0{idx + 1}
+                      </span>
+                      <span
+                        className={`font-display text-5xl font-bold tracking-tight uppercase transition-colors group-hover:text-accent sm:text-6xl ${
+                          isActive ? "text-accent" : "text-white"
+                        }`}
+                      >
+                        {item.label}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 

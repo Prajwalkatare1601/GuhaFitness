@@ -13,7 +13,11 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#080808] text-white">
       <Navbar />
-      <main id="main-content" tabIndex={-1}>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="pt-[72px] sm:pt-[76px] lg:pt-[82px]"
+      >
         <HeroSection />
         <GiantTypographySection />
         <HorizontalGallery />

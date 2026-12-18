@@ -374,6 +374,12 @@ font-style: normal;
   .z-\[9990\] {
     z-index: 9990;
   }
+  .order-1 {
+    order: 1;
+  }
+  .order-2 {
+    order: 2;
+  }
   .col-span-2 {
     grid-column: span 2 / span 2;
   }
@@ -551,6 +557,9 @@ font-style: normal;
   .h-20 {
     height: calc(var(--spacing) * 20);
   }
+  .h-60 {
+    height: calc(var(--spacing) * 60);
+  }
   .h-\[1px\] {
     height: 1px;
   }
@@ -593,8 +602,8 @@ font-style: normal;
   .min-h-13 {
     min-height: calc(var(--spacing) * 13);
   }
-  .min-h-\[100svh\] {
-    min-height: 100svh;
+  .min-h-\[calc\(100svh-72px\)\] {
+    min-height: calc(100svh - 72px);
   }
   .min-h-screen {
     min-height: 100vh;
@@ -729,6 +738,9 @@ font-style: normal;
   .touch-pan-y {
     --tw-pan-y: pan-y;
     touch-action: var(--tw-pan-x, ) var(--tw-pan-y, ) var(--tw-pinch-zoom, );
+  }
+  .resize {
+    resize: both;
   }
   .scroll-mt-20 {
     scroll-margin-top: calc(var(--spacing) * 20);
@@ -894,6 +906,10 @@ font-style: normal;
   .border {
     border-style: var(--tw-border-style);
     border-width: 1px;
+  }
+  .border-0 {
+    border-style: var(--tw-border-style);
+    border-width: 0px;
   }
   .border-y {
     border-block-style: var(--tw-border-style);
@@ -1099,10 +1115,6 @@ font-style: normal;
     --tw-gradient-from: color-mix(in oklab, #080808 82%, transparent);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
-  .from-\[\#080808\]\/85 {
-    --tw-gradient-from: color-mix(in oklab, #080808 85%, transparent);
-    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
-  }
   .from-\[\#080808\]\/90 {
     --tw-gradient-from: color-mix(in oklab, #080808 90%, transparent);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
@@ -1278,6 +1290,9 @@ font-style: normal;
   }
   .pt-28 {
     padding-top: calc(var(--spacing) * 28);
+  }
+  .pt-\[72px\] {
+    padding-top: 72px;
   }
   .pb-1 {
     padding-bottom: var(--spacing);
@@ -1928,6 +1943,12 @@ font-style: normal;
     .sm\:h-24 {
       height: calc(var(--spacing) * 24);
     }
+    .sm\:h-64 {
+      height: calc(var(--spacing) * 64);
+    }
+    .sm\:min-h-\[calc\(100svh-76px\)\] {
+      min-height: calc(100svh - 76px);
+    }
     .sm\:max-w-\[400px\] {
       max-width: 400px;
     }
@@ -1997,14 +2018,26 @@ font-style: normal;
     .sm\:px-10 {
       padding-inline: calc(var(--spacing) * 10);
     }
+    .sm\:py-20 {
+      padding-block: calc(var(--spacing) * 20);
+    }
     .sm\:py-24 {
       padding-block: calc(var(--spacing) * 24);
     }
     .sm\:py-32 {
       padding-block: calc(var(--spacing) * 32);
     }
+    .sm\:pt-10 {
+      padding-top: calc(var(--spacing) * 10);
+    }
     .sm\:pt-20 {
       padding-top: calc(var(--spacing) * 20);
+    }
+    .sm\:pt-\[76px\] {
+      padding-top: 76px;
+    }
+    .sm\:pb-12 {
+      padding-bottom: calc(var(--spacing) * 12);
     }
     .sm\:pb-16 {
       padding-bottom: calc(var(--spacing) * 16);
@@ -2139,6 +2172,9 @@ font-style: normal;
     .lg\:mt-12 {
       margin-top: calc(var(--spacing) * 12);
     }
+    .lg\:mb-12 {
+      margin-bottom: calc(var(--spacing) * 12);
+    }
     .lg\:mb-16 {
       margin-bottom: calc(var(--spacing) * 16);
     }
@@ -2157,11 +2193,14 @@ font-style: normal;
     .lg\:h-28 {
       height: calc(var(--spacing) * 28);
     }
-    .lg\:h-\[100vh\] {
-      height: 100vh;
+    .lg\:h-\[calc\(100vh-82px\)\] {
+      height: calc(100vh - 82px);
     }
     .lg\:h-screen {
       height: 100vh;
+    }
+    .lg\:min-h-\[calc\(100vh-82px\)\] {
+      min-height: calc(100vh - 82px);
     }
     .lg\:grid-cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2202,17 +2241,29 @@ font-style: normal;
     .lg\:px-12 {
       padding-inline: calc(var(--spacing) * 12);
     }
-    .lg\:py-6 {
-      padding-block: calc(var(--spacing) * 6);
+    .lg\:py-5 {
+      padding-block: calc(var(--spacing) * 5);
     }
     .lg\:py-20 {
       padding-block: calc(var(--spacing) * 20);
     }
+    .lg\:py-24 {
+      padding-block: calc(var(--spacing) * 24);
+    }
     .lg\:py-40 {
       padding-block: calc(var(--spacing) * 40);
     }
+    .lg\:pt-12 {
+      padding-top: calc(var(--spacing) * 12);
+    }
+    .lg\:pt-\[82px\] {
+      padding-top: 82px;
+    }
     .lg\:pr-8 {
       padding-right: calc(var(--spacing) * 8);
+    }
+    .lg\:pb-12 {
+      padding-bottom: calc(var(--spacing) * 12);
     }
     .lg\:pb-16 {
       padding-bottom: calc(var(--spacing) * 16);

@@ -72,14 +72,16 @@ export default function ProgramsSection() {
               id="programs-heading"
               className="font-display text-[clamp(3rem,6.8vw,6.5rem)] font-extrabold leading-[0.86] tracking-[-0.025em] text-white uppercase"
             >
-              SIX DISCIPLINES.
-              <span className="block text-[#A0A0A0]">ONE STANDARD.</span>
+              MORE THAN JUST A GYM.
+              <span className="block text-[#A0A0A0]">PROGRAMS FOR EVERY GOAL.</span>
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-[#A0A0A0] sm:text-base">
-            Editorial programming built around compound strength, conditioning,
-            hypertrophy, and guided personal coaching — structured for every
-            stage of your fitness journey.
+            Whether your goal is weight loss, muscle gain, strength, fitness or
+            body transformation — train across Hyrox, Strength &amp;
+            Conditioning, Cross Fit, HIIT &amp; Functional Training, and
+            Personal &amp; Transformation coaching with customized workout &amp;
+            diet plans.
           </p>
         </div>
 

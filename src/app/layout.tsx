@@ -76,21 +76,23 @@ const jetbrainsMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "GUHA FITNESS | Bengaluru — Train Hard. Stay Strong. Be Unstoppable.",
+  title:
+    "GUHA FITNESS | Biggest Warehouse Gym in Kanakapura Main Road, Bengaluru",
   description:
-    "GUHA FITNESS in Talaghattapura, Bengaluru. A modern strength, hypertrophy, conditioning, and personal training destination built for discipline and transformation.",
+    "GUHA FITNESS — 7,700 SQ. FT. warehouse gym in Talaghattapura, Kanakapura Main Road, Bengaluru. Imported equipment, Hyrox, CrossFit, Strength & Conditioning, HIIT, and Personal Transformation Training.",
   keywords: [
     "GUHA FITNESS",
+    "Biggest Warehouse Gym Kanakapura Main Road",
     "Gym in Talaghattapura",
     "Bengaluru fitness studio",
-    "Strength training Bengaluru",
+    "Hyrox training Bengaluru",
+    "CrossFit Talaghattapura",
     "Personal training VISL Layout",
-    "Weight loss and muscle building gym",
   ],
   openGraph: {
-    title: "GUHA FITNESS | Bengaluru — Built Not Born.",
+    title: "GUHA FITNESS | Bengaluru — Your Goal. Our Guidance. Your Transformation.",
     description:
-      "Your strength. Your journey. Your transformation. Visit GUHA FITNESS at Lake, 58/59, VISL Layout, Talaghattapura, Bengaluru.",
+      "7,700 SQ. FT. spacious training area at #58/59, VISL Layout, Talaghattapura, Kanakapura Main Road, Bengaluru.",
     type: "website",
     locale: "en_IN",
     siteName: "GUHA FITNESS",

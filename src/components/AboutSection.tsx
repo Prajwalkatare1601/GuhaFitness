@@ -5,7 +5,12 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
-import { ABOUT_PLACEHOLDER_STATS, BUSINESS_INFO } from "@/lib/gym-data";
+import {
+  ABOUT_STATS,
+  BUSINESS_INFO,
+  GYM_ADVANTAGES,
+  GYM_PILLARS,
+} from "@/lib/gym-data";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -73,7 +78,7 @@ export default function AboutSection() {
               const rounded = Math.round(obj.val);
               const formatted = padTwo
                 ? String(rounded).padStart(2, "0")
-                : String(rounded);
+                : rounded.toLocaleString("en-US");
               el.textContent = `${formatted}${suffix}`;
             },
           });
@@ -101,12 +106,12 @@ export default function AboutSection() {
             02 / About Guha Fitness
           </p>
           <p className="font-mono-tech hidden text-xs tracking-[0.22em] text-[#A0A0A0] uppercase sm:block">
-            Talaghattapura · Bengaluru
+            7,700 SQ. FT. · Kanakapura Main Road, Talaghattapura
           </p>
         </div>
 
         <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-16">
-          {/* Left Column: Editorial Headline, Copy, Animated Placeholder Highlights */}
+          {/* Left Column: Editorial Headline, Copy, Animated Highlights */}
           <div className="lg:col-span-7">
             <h2
               id="about-heading"
@@ -114,41 +119,45 @@ export default function AboutSection() {
             >
               MORE THAN A GYM.
               <span className="mt-2 block text-[#A0A0A0]">
-                A PLACE TO BECOME STRONGER.
+                TRAIN, TRANSFORM &amp; BECOME STRONGER.
               </span>
             </h2>
 
             <div className="about-reveal mt-8 max-w-2xl space-y-5 text-base leading-relaxed text-[#A0A0A0] sm:text-lg">
               <p>
-                Built for Bengaluru&apos;s driven lifters, runners, and
-                first-time movers alike,{" "}
+                Recognized as the{" "}
+                <strong className="font-semibold text-white">
+                  {BUSINESS_INFO.warehouseHeadline}
+                </strong>
+                ,{" "}
                 <strong className="font-semibold text-white">
                   {BUSINESS_INFO.name}
                 </strong>{" "}
-                combines raw iron discipline with an inviting, architectural
-                training environment in Talaghattapura.
+                spans a massive{" "}
+                <strong className="font-semibold text-accent">
+                  {BUSINESS_INFO.areaSqFt}
+                </strong>{" "}
+                spacious training area in Talaghattapura — equipped with
+                dedicated imported equipment for every major muscle group.
               </p>
-              <p>
-                Every square foot is engineered around purposeful progression —
-                unhurried coaching, precision strength equipment, dedicated
-                conditioning lanes, and an atmosphere that rewards showing up
-                every single day.
-              </p>
+              <blockquote className="border-l-2 border-accent pl-5 text-base italic text-[#D4D4D4] sm:text-lg">
+                &ldquo;{BUSINESS_INFO.quote}&rdquo;
+              </blockquote>
             </div>
 
-            {/* Animated Numerical Highlights (Explicitly Marked Placeholders Until Verified) */}
+            {/* Animated Numerical Highlights */}
             <div className="about-reveal mt-12 border-t border-white/10 pt-8">
               <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono-tech text-[0.7rem] tracking-[0.24em] text-white uppercase">
-                  Studio Benchmarks
+                  Proven Results &amp; Scale
                 </span>
-                <span className="font-mono-tech border border-white/15 bg-[#151515] px-2.5 py-1 text-[0.65rem] tracking-[0.16em] text-[#A0A0A0] uppercase">
-                  Placeholder figures — verify before launch
+                <span className="font-mono-tech border border-accent/40 bg-[#151515] px-3 py-1 text-[0.65rem] tracking-[0.16em] text-accent uppercase">
+                  50+ Members Transformed in 6 Months · Your Transformation Could Be Next
                 </span>
               </div>
 
               <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:gap-x-6">
-                {ABOUT_PLACEHOLDER_STATS.map((stat) => (
+                {ABOUT_STATS.map((stat) => (
                   <div key={stat.id} className="group">
                     <p
                       data-target={stat.targetNumber}
@@ -157,20 +166,37 @@ export default function AboutSection() {
                     >
                       {stat.targetNumber < 10
                         ? `0${stat.targetNumber}${stat.suffix}`
-                        : `${stat.targetNumber}${stat.suffix}`}
+                        : `${stat.targetNumber.toLocaleString("en-US")}${stat.suffix}`}
                     </p>
                     <p className="mt-3 text-sm font-semibold tracking-wide text-white">
                       {stat.label}
                     </p>
                     <p className="font-mono-tech mt-1 text-[0.65rem] tracking-wider text-[#A0A0A0] uppercase">
-                      {stat.placeholderNote}
+                      {stat.sublabel}
                     </p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="about-reveal mt-12">
+            {/* 4 Core Warehouse Advantages */}
+            <div className="about-reveal mt-12 grid grid-cols-1 gap-4 border-t border-white/10 pt-8 sm:grid-cols-2">
+              {GYM_ADVANTAGES.map((item) => (
+                <div
+                  key={item.id}
+                  className="border border-white/10 bg-[#121212] p-5 transition-colors duration-300 hover:border-accent/50"
+                >
+                  <h3 className="font-display text-xl font-bold tracking-wide text-white uppercase">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#A0A0A0]">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="about-reveal mt-10">
               <a
                 href="#programs"
                 data-magnetic="true"
@@ -185,8 +211,8 @@ export default function AboutSection() {
             </div>
           </div>
 
-          {/* Right Column: Large Editorial Gym Training Photograph */}
-          <div className="about-reveal lg:col-span-5">
+          {/* Right Column: Large Editorial Gym Training Photograph + Philosophy Pillars */}
+          <div className="about-reveal space-y-6 lg:col-span-5">
             <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#151515]">
               <div
                 ref={imageWrapRef}
@@ -210,9 +236,27 @@ export default function AboutSection() {
                   VISL Layout · Talaghattapura
                 </p>
                 <p className="mt-1 text-sm text-[#D4D4D4]">
-                  Focused training sessions designed for lasting physical and
-                  mental resilience.
+                  {BUSINESS_INFO.tagline}
                 </p>
+              </div>
+            </div>
+
+            {/* Philosophy & Community Pillars */}
+            <div className="border border-white/10 bg-[#121212] p-6">
+              <p className="font-mono-tech mb-4 text-[0.68rem] tracking-[0.24em] text-accent uppercase">
+                The Guha Standard
+              </p>
+              <div className="space-y-4 divide-y divide-white/10">
+                {GYM_PILLARS.map((pillar) => (
+                  <div key={pillar.id} className="pt-4 first:pt-0">
+                    <h3 className="font-display text-lg font-bold tracking-wide text-white uppercase">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#A0A0A0] sm:text-sm">
+                      {pillar.description}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

@@ -170,7 +170,7 @@ export default function HeroSection() {
               className="inline-block h-[2px] w-8 bg-accent"
             />
             <p className="font-mono-tech text-[0.7rem] font-medium tracking-[0.32em] text-accent uppercase sm:text-xs">
-              GUHA FITNESS | BENGALURU
+              GUHA FITNESS · 7,700 SQ. FT. WAREHOUSE GYM
             </p>
           </div>
 
@@ -197,9 +197,14 @@ export default function HeroSection() {
 
           {/* Supporting Text & Dual CTAs */}
           <div className="hero-fade mt-7 flex flex-col gap-7 lg:mt-9 lg:flex-row lg:items-end lg:justify-between">
-            <p className="max-w-md text-base leading-relaxed text-[#D4D4D4] sm:text-lg">
-              Your strength. Your journey. Your transformation.
-            </p>
+            <div className="max-w-lg space-y-2">
+              <p className="font-mono-tech text-xs font-semibold tracking-[0.2em] text-accent uppercase">
+                Biggest Warehouse Gym in Kanakapura Main Road
+              </p>
+              <p className="text-base leading-relaxed text-[#D4D4D4] sm:text-lg">
+                Your Goal. Our Guidance. Your Transformation.
+              </p>
+            </div>
 
             <div className="flex flex-wrap items-center gap-4">
               <a

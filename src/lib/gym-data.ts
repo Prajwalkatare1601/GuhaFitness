@@ -4,12 +4,18 @@ export interface NavItem {
   href: string;
 }
 
-export interface StatPlaceholder {
+export interface StatItem {
   id: string;
   targetNumber: number;
   suffix: string;
   label: string;
-  placeholderNote: string;
+  sublabel: string;
+}
+
+export interface GymPillar {
+  id: string;
+  title: string;
+  description: string;
 }
 
 export interface TrainingProgram {
@@ -48,29 +54,63 @@ export interface MembershipPlan {
   id: string;
   tier: string;
   duration: string;
-  pricePlaceholder: string;
+  price: string;
+  originalPrice?: string;
+  badge?: string;
   billingNote: string;
   benefits: string[];
   featured?: boolean;
 }
 
+export interface PersonalTrainingPlan {
+  id: string;
+  sessions: string;
+  price: string;
+  period: string;
+  description: string;
+}
+
+export interface SpecialPackage {
+  id: string;
+  badge: string;
+  title: string;
+  duration: string;
+  price: string;
+  description: string;
+  highlights: string[];
+}
+
 export const BUSINESS_INFO = {
   name: "GUHA FITNESS",
   city: "BENGALURU",
+  areaSqFt: "7,700 SQ. FT.",
+  warehouseHeadline: "Biggest Warehouse Gym in Kanakapura Main Road",
+  tagline: "Your Goal. Our Guidance. Your Transformation.",
+  quote:
+    "Don’t just join a gym. Join a place where you train, transform and become stronger.",
   addressLines: [
-    "Lake, 58/59, VISL Layout,",
-    "Talaghattapura,",
-    "Bengaluru, Karnataka 560109, India.",
+    "#58/59, VISL Layout,",
+    "Talaghattapura, Kanakapura Main Road,",
+    "Bengaluru, Karnataka 560109",
   ],
   fullAddress:
-    "Lake, 58/59, VISL Layout, Talaghattapura, Bengaluru, Karnataka 560109, India",
+    "#58/59, VISL Layout, Talaghattapura, Kanakapura Main Road, Bengaluru, Karnataka 560109",
   googleMapsSearchUrl:
-    "https://www.google.com/maps/search/?api=1&query=Lake+58+59+VISL+Layout+Talaghattapura+Bengaluru+Karnataka+560109+India",
-  phonePlaceholder: "+91 [Phone Number Placeholder]",
-  whatsappPlaceholderUrl:
-    "https://wa.me/910000000000?text=Hi%20GUHA%20FITNESS%2C%20I%20would%20like%20to%20enquire%20about%20memberships%20and%20visiting%20the%20gym.",
-  hoursPlaceholder: "[Opening Hours Placeholder — Confirm Daily Timings]",
-  emailPlaceholder: "[contact@guhafitness-placeholder.in]",
+    "https://www.google.com/maps/search/?api=1&query=58%2F59+VISL+Layout+Talaghattapura+Kanakapura+Main+Road+Bengaluru+Karnataka+560109",
+  phoneDisplay: "+91 77605 33112",
+  phoneRaw: "7760533112",
+  phoneHref: "tel:+917760533112",
+  whatsappUrl:
+    "https://wa.me/917760533112?text=Hi%20GUHA%20FITNESS%2C%20I%20would%20like%20to%20enquire%20about%20memberships%20and%20visiting%20the%20gym.",
+  instagramHandle: "Guhafitness_Thalagattapura",
+  instagramUrl: "https://www.instagram.com/guhafitness_thalagattapura/",
+  timings: {
+    monSatLabel: "Monday – Saturday",
+    monSatHours: "5:30 AM – 10:00 PM",
+    sundayLabel: "Sunday",
+    sundayHours: "7:00 AM – 11:00 AM",
+    summary: "Mon–Sat: 5:30 AM – 10:00 PM · Sun: 7:00 AM – 11:00 AM",
+  },
 } as const;
 
 export const NAV_ITEMS: NavItem[] = [
@@ -83,103 +123,157 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "contact", label: "Contact", href: "#contact" },
 ];
 
-export const ABOUT_PLACEHOLDER_STATS: StatPlaceholder[] = [
+export const ABOUT_STATS: StatItem[] = [
   {
-    id: "years",
-    targetNumber: 10,
-    suffix: "+",
-    label: "Years of Experience",
-    placeholderNote: "Placeholder metric — verify",
-  },
-  {
-    id: "members",
-    targetNumber: 500,
-    suffix: "+",
-    label: "Active Members",
-    placeholderNote: "Placeholder metric — verify",
-  },
-  {
-    id: "programs",
-    targetNumber: 6,
+    id: "area",
+    targetNumber: 7700,
     suffix: "",
-    label: "Training Programs",
-    placeholderNote: "Core disciplines offered",
+    label: "Sq. Ft. Warehouse Floor",
+    sublabel: "Biggest on Kanakapura Main Rd",
   },
   {
-    id: "trainers",
-    targetNumber: 12,
+    id: "transformations",
+    targetNumber: 50,
     suffix: "+",
-    label: "Professional Trainers",
-    placeholderNote: "Placeholder metric — verify",
+    label: "Goal Transformations",
+    sublabel: "Achieved in just 6 months",
+  },
+  {
+    id: "disciplines",
+    targetNumber: 5,
+    suffix: "+",
+    label: "Specialized Disciplines",
+    sublabel: "Hyrox, CrossFit, S&C, HIIT & PT",
+  },
+  {
+    id: "equipment",
+    targetNumber: 100,
+    suffix: "%",
+    label: "Imported Equipments",
+    sublabel: "Every major muscle group",
+  },
+];
+
+export const GYM_ADVANTAGES: GymPillar[] = [
+  {
+    id: "imported-equipment",
+    title: "Imported Premium Equipments",
+    description:
+      "Dedicated imported equipment for every major muscle group across our 7,700 sq. ft. warehouse floor.",
+  },
+  {
+    id: "real-results",
+    title: "Train for Real Results",
+    description:
+      "Structured workouts designed for strength, fitness, fat loss and muscle building.",
+  },
+  {
+    id: "expert-trainer-support",
+    title: "Expert Trainer Support",
+    description:
+      "Get guidance on proper exercise technique, workout progression and consistency.",
+  },
+  {
+    id: "personalized-training",
+    title: "Personalized Training",
+    description:
+      "Personal and Transformation Training options for members who want faster, focused results.",
+  },
+];
+
+export const GYM_PILLARS: GymPillar[] = [
+  {
+    id: "community",
+    title: "Community & Motivation",
+    description:
+      "Train alongside people who are working toward similar fitness goals.",
+  },
+  {
+    id: "track-progress",
+    title: "Track Your Progress",
+    description:
+      "Focus on measurable improvements in strength, endurance, body composition and overall fitness.",
+  },
+  {
+    id: "programs-every-goal",
+    title: "Programs for Every Goal",
+    description:
+      "Whether your goal is weight loss, muscle gain, strength, fitness or body transformation, we have a training approach for you.",
+  },
+  {
+    id: "invest-health",
+    title: "Invest in Your Health",
+    description:
+      "Your membership isn't just an expense—it's an investment in your health, confidence and quality of life.",
   },
 ];
 
 export const TRAINING_PROGRAMS: TrainingProgram[] = [
   {
-    id: "strength-training",
+    id: "hyrox-training",
     index: "01",
-    title: "Strength Training",
+    title: "Hyrox Training",
+    tagline: "Hybrid Endurance & Race Conditioning",
+    description:
+      "Engineered for hybrid athletes combining functional sled pushes, pulls, rowing, ski ergs, and sustained running capacity in a true warehouse setting.",
+    focusAreas: ["Sled & Turf Work", "Engine Endurance", "Race-Pace Transitions"],
+    image: "/images/program-functional.webp",
+    imageAlt: "Athlete driving a weighted prowler sled across a dark indoor athletic turf lane",
+  },
+  {
+    id: "strength-conditioning",
+    index: "02",
+    title: "Strength & Conditioning",
     tagline: "Raw Force & Barbell Mastery",
     description:
-      "Progressive compound lifting built around calibrated plates, competition racks, and disciplined technique coaching for measurable power.",
+      "Structured workouts built around imported premium equipment, calibrated plates, and progressive overload for measurable power and total-body strength.",
     focusAreas: ["Squat, Bench & Deadlift", "Progressive Overload", "Force Production"],
     image: "/images/program-strength.webp",
     imageAlt: "Athlete preparing to lift a chalked Olympic barbell in dramatic gym lighting",
   },
   {
-    id: "weight-loss",
-    index: "02",
-    title: "Weight Loss",
-    tagline: "Metabolic Conditioning & Burn",
+    id: "crossfit",
+    index: "03",
+    title: "Cross Fit",
+    tagline: "High-Output Functional Power",
     description:
-      "High-output energy systems training engineered to elevate metabolic rate, improve cardiovascular endurance, and drive sustainable body recomposition.",
-    focusAreas: ["Metabolic Intervals", "Conditioning Circuits", "Energy Expenditure"],
+      "Dynamic, coach-led sessions blending Olympic lifts, gymnastic strength, and metabolic conditioning in an energetic, community-driven environment.",
+    focusAreas: ["Olympic Lifting", "Functional Capacity", "Community WODs"],
+    image: "/images/program-general.webp",
+    imageAlt: "Balanced modern gym workout in a bright-accented minimalist dark training space",
+  },
+  {
+    id: "hiit-functional",
+    index: "04",
+    title: "HIIT & Functional Training",
+    tagline: "Metabolic Burn & Athletic Mobility",
+    description:
+      "High-intensity interval circuits, battle ropes, kettlebell ballistics, and multi-planar movement designed for rapid fat loss, stamina, and resilience.",
+    focusAreas: ["Metabolic Intervals", "Kettlebell & Core", "Fat Loss & Stamina"],
     image: "/images/program-weightloss.webp",
     imageAlt: "Dynamic battle ropes metabolic conditioning workout inside a dark athletic studio",
   },
   {
-    id: "muscle-building",
-    index: "03",
-    title: "Muscle Building",
-    tagline: "Structured Hypertrophy Architecture",
+    id: "personal-transformation",
+    index: "05",
+    title: "Personal & Transformation Training",
+    tagline: "Customized Workout & Diet Plans",
     description:
-      "Precision mechanical-tension programming combining free weights, dumbbells, and biomechanical resistance profiles for balanced physique development.",
-    focusAreas: ["Hypertrophy Splits", "Time Under Tension", "Symmetry & Volume"],
-    image: "/images/program-muscle.webp",
-    imageAlt: "Focused dumbbell hypertrophy curl under crisp overhead architectural lighting",
-  },
-  {
-    id: "personal-training",
-    index: "04",
-    title: "Personal Training",
-    tagline: "1-on-1 Guided Performance",
-    description:
-      "Dedicated private coaching tailored to your movement mechanics, lifestyle rhythm, and performance milestones with real-time form calibration.",
-    focusAreas: ["Custom Periodisation", "Movement Screening", "Accountability"],
+      "Dedicated 1-on-1 coaching with customized workout and diet plans, technique guidance, and progress tracking for members seeking faster, focused results.",
+    focusAreas: ["Customized Workout Plan", "Tailored Diet Plan", "1-on-1 Accountability"],
     image: "/images/program-personal.webp",
     imageAlt: "Coach guiding an athlete through precision lifting posture on the training floor",
   },
   {
-    id: "functional-training",
-    index: "05",
-    title: "Functional Training",
-    tagline: "Athletic Movement & Turf Power",
-    description:
-      "Multi-planar strength, sled drives, kettlebell ballistics, and core stability designed to make your body resilient inside and outside the gym.",
-    focusAreas: ["Sled & Kettlebell Work", "Mobility & Core", "Athletic Conditioning"],
-    image: "/images/program-functional.webp",
-    imageAlt: "Athlete driving a weighted prowler sled across a dark indoor athletic turf lane",
-  },
-  {
-    id: "general-fitness",
+    id: "muscle-building",
     index: "06",
-    title: "General Fitness",
-    tagline: "Daily Vitality & Longevity",
+    title: "Muscle Building & Hypertrophy",
+    tagline: "Dedicated Equipment for Every Muscle Group",
     description:
-      "Welcoming, sustainable training routines balancing strength, stamina, posture, and recovery for every fitness starting point in Bengaluru.",
-    focusAreas: ["Foundational Strength", "Stamina & Posture", "Consistent Habits"],
-    image: "/images/program-general.webp",
-    imageAlt: "Balanced modern gym workout in a bright-accented minimalist dark training space",
+      "Precision hypertrophy splits utilizing imported biomechanical machines, free weights, and dumbbells targeting every major muscle group.",
+    focusAreas: ["Imported Machines", "Hypertrophy Splits", "Body Recomposition"],
+    image: "/images/program-muscle.webp",
+    imageAlt: "Focused dumbbell hypertrophy curl under crisp overhead architectural lighting",
   },
 ];
 
@@ -188,8 +282,8 @@ export const GALLERY_FRAMES: GalleryFrame[] = [
     id: "interior",
     index: "01",
     label: "Gym Interior",
-    zone: "Architectural Training Floor",
-    caption: "Placeholder photography — replace with actual GUHA FITNESS Talaghattapura interior shots.",
+    zone: "7,700 Sq. Ft. Warehouse Floor",
+    caption: "Spacious warehouse training floor at Talaghattapura, Kanakapura Main Road.",
     image: "/images/gallery-interior.webp",
     imageAlt: "Minimalist dark concrete and brushed steel luxury gym interior with linear lighting",
   },
@@ -197,8 +291,8 @@ export const GALLERY_FRAMES: GalleryFrame[] = [
     id: "strength",
     index: "02",
     label: "Strength Equipment",
-    zone: "Free Weights & Power Racks",
-    caption: "Placeholder photography — calibrated racks, competition bars, and knurled iron.",
+    zone: "Imported Premium Equipments",
+    caption: "Dedicated imported equipment for every major muscle group.",
     image: "/images/gallery-strength.webp",
     imageAlt: "Row of matte black Olympic barbells and precision steel dumbbells in moody lighting",
   },
@@ -207,7 +301,7 @@ export const GALLERY_FRAMES: GalleryFrame[] = [
     index: "03",
     label: "Cardio Section",
     zone: "Engine & Endurance Zone",
-    caption: "Placeholder photography — curved treadmills, rowers, and air bikes.",
+    caption: "Conditioning zone built for Hyrox, HIIT, and cardiovascular endurance.",
     image: "/images/gallery-cardio.webp",
     imageAlt: "Sleek dark endurance zone featuring curved sprint treadmills and rowing machines",
   },
@@ -216,7 +310,7 @@ export const GALLERY_FRAMES: GalleryFrame[] = [
     index: "04",
     label: "Workout Sessions",
     zone: "High-Energy Floor",
-    caption: "Placeholder photography — dynamic strength and conditioning sessions in motion.",
+    caption: "Dynamic strength, CrossFit, and conditioning sessions in motion.",
     image: "/images/gallery-sessions.webp",
     imageAlt: "Athletes executing high-intensity barbell and kettlebell training in dramatic spotlighting",
   },
@@ -225,7 +319,7 @@ export const GALLERY_FRAMES: GalleryFrame[] = [
     index: "05",
     label: "Personal Training",
     zone: "Dedicated Coaching Zone",
-    caption: "Placeholder photography — focused 1-on-1 coaching and movement assessment bay.",
+    caption: "Focused 1-on-1 coaching, technique guidance, and transformation sessions.",
     image: "/images/gallery-pt.webp",
     imageAlt: "Private turf coaching bay with kettlebells and bespoke coaching area",
   },
@@ -267,55 +361,117 @@ export const DEMO_TRAINERS: TrainerDemo[] = [
 export const MEMBERSHIP_PLANS: MembershipPlan[] = [
   {
     id: "monthly",
-    tier: "Monthly",
-    duration: "1 Month Access",
-    pricePlaceholder: "₹ [Price Placeholder]",
-    billingNote: "Flexible month-to-month plan — confirm rate at desk",
+    tier: "1 Month",
+    duration: "Monthly Access",
+    price: "₹2,999/-",
+    billingNote: "Flexible month-to-month membership",
     benefits: [
-      "Full access to strength, cardio & turf zones",
-      "Locker room & shower amenities",
-      "Initial gym floor orientation",
-      "No long-term lock-in commitment",
+      "Full 7,700 sq. ft. warehouse floor access",
+      "Imported equipment for every muscle group",
+      "Expert floor trainer technique guidance",
+      "No long-term commitment required",
     ],
   },
   {
     id: "quarterly",
-    tier: "Quarterly",
-    duration: "3 Months Access",
-    pricePlaceholder: "₹ [Price Placeholder]",
-    billingNote: "90-day structured progression cycle — confirm rate",
+    tier: "3 Months",
+    duration: "Quarterly Access",
+    price: "₹6,999/-",
+    billingNote: "90-day structured progression cycle",
     benefits: [
       "All Monthly floor & facility privileges",
-      "Baseline movement & body composition check",
-      "Structured 12-week workout framework",
-      "Priority floor support during peak hours",
+      "Structured strength & fat loss progression",
+      "Hyrox, CrossFit & HIIT floor access",
+      "Measurable body composition check-ins",
     ],
   },
   {
     id: "half-yearly",
-    tier: "Half-Yearly",
-    duration: "6 Months Access",
-    pricePlaceholder: "₹ [Price Placeholder]",
-    billingNote: "Sustained transformation commitment — confirm rate",
+    tier: "6 Months",
+    duration: "Half-Yearly Access",
+    price: "₹8,999/-",
+    billingNote: "Sustained transformation commitment",
     benefits: [
       "All Quarterly benefits included",
-      "Bi-monthly progress reassessment check-ins",
-      "Custom training program adjustments",
-      "Member-only workshop invitations",
+      "Bi-monthly strength & endurance reviews",
+      "Custom workout progression adjustments",
+      "Train with a driven fitness community",
     ],
   },
   {
     id: "annual",
-    tier: "Annual",
-    duration: "12 Months Access",
-    pricePlaceholder: "₹ [Price Placeholder]",
-    billingNote: "Full-year commitment tier — confirm best value rate",
+    tier: "12 Months",
+    duration: "Annual Access",
+    price: "₹10,999/-",
+    originalPrice: "₹13,999/-",
+    badge: "20% OFF · First 100",
+    billingNote: "20% discount for first 100 members till Jan 15th, 2027",
     featured: true,
     benefits: [
-      "Unrestricted year-round facility access",
-      "Quarterly strength & conditioning reviews",
-      "Priority scheduling for Personal Training add-ons",
-      "Complimentary guest pass allowance (confirm policy)",
+      "Unrestricted year-round warehouse access",
+      "All imported strength, cardio & turf zones",
+      "Quarterly progress & fitness assessments",
+      "Best value annual rate locked till Jan 15, 2027",
+    ],
+  },
+];
+
+export const PERSONAL_TRAINING_PLANS: PersonalTrainingPlan[] = [
+  {
+    id: "pt-3",
+    sessions: "Weekly 3 Sessions",
+    price: "₹9,999/-",
+    period: "Starts from / month",
+    description:
+      "Ideal for building consistent technique, strength foundations, and structured weekly progression.",
+  },
+  {
+    id: "pt-4",
+    sessions: "Weekly 4 Sessions",
+    price: "₹11,999/-",
+    period: "Starts from / month",
+    description:
+      "Balanced high-frequency coaching for accelerated fat loss, hypertrophy, and conditioning.",
+  },
+  {
+    id: "pt-5",
+    sessions: "Weekly 5 Sessions",
+    price: "₹14,999/-",
+    period: "Starts from / month",
+    description:
+      "Maximum 1-on-1 accountability with intensive form calibration, progression, and lifestyle coaching.",
+  },
+];
+
+export const SPECIAL_PACKAGES: SpecialPackage[] = [
+  {
+    id: "transformation",
+    badge: "Total Body Recomposition",
+    title: "Transformation Package",
+    duration: "3 Months",
+    price: "₹44,999/-",
+    description:
+      "Complete 3-month guided transformation with customized workout & diet plans for members who want faster, focused results.",
+    highlights: [
+      "Customized Workout Plan",
+      "Customized Diet Plan",
+      "Dedicated Personal Coaching",
+      "Measurable Body Composition Tracking",
+    ],
+  },
+  {
+    id: "day-pass",
+    badge: "Drop-In Trial",
+    title: "Day Pass",
+    duration: "Single Day Access",
+    price: "₹449/-",
+    description:
+      "Experience the biggest warehouse gym in Kanakapura Main Road and test our imported equipment firsthand.",
+    highlights: [
+      "Full 7,700 sq. ft. Warehouse Access",
+      "Strength, Cardio & Functional Zones",
+      "Imported Premium Equipments",
+      "Convenient Mon–Sun Timings",
     ],
   },
 ];

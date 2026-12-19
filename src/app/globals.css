@@ -206,12 +206,11 @@ dialog.mobile-nav-dialog::backdrop {
   background-size: 72px 72px;
 }
 
-/* Custom Cursor rules — disabled on touch / coarse pointers */
+/* Custom Cursor rules — disabled on touch / coarse pointers and when native modal dialog is open in top layer */
 @media (hover: hover) and (pointer: fine) {
-
-  body.has-custom-cursor,
-  body.has-custom-cursor a,
-  body.has-custom-cursor button {
+  body.has-custom-cursor:not(:has(dialog[open])),
+  body.has-custom-cursor:not(:has(dialog[open])) a,
+  body.has-custom-cursor:not(:has(dialog[open])) button {
     cursor: none;
   }
 }

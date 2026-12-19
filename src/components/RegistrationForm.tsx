@@ -16,13 +16,14 @@ import {
   ChevronDown,
   Clock,
   Loader2,
+  ShieldCheck,
   Sparkles,
+  X,
 } from "lucide-react";
 import {
   MEMBERSHIP_PLANS,
   PERSONAL_TRAINING_PLANS,
   SPECIAL_PACKAGES,
-  TRAINING_PROGRAMS,
 } from "@/lib/gym-data";
 import {
   FITNESS_GOALS,
@@ -86,7 +87,9 @@ export default function RegistrationForm({
     ...INITIAL_VALUES,
     request_type: defaultRequestType,
   });
-  const [optionalOpen, setOptionalOpen] = useState(defaultExpandedOptional);
+  const [optionalOpen, setOptionalOpen] = useState(
+    defaultExpandedOptional && defaultRequestType !== "trial"
+  );
   const [errors, setErrors] = useState<FieldErrors>({});
   const [touched, setTouched] = useState<
     Partial<Record<ValidatableField, boolean>>
@@ -95,7 +98,9 @@ export default function RegistrationForm({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState("");
+  const [indemnityAccepted, setIndemnityAccepted] = useState(false);
 
+  const indemnityDialogRef = useRef<HTMLDialogElement | null>(null);
   const membershipTabRef = useRef<HTMLButtonElement | null>(null);
   const trialTabRef = useRef<HTMLButtonElement | null>(null);
   const firstNameRef = useRef<HTMLInputElement | null>(null);
@@ -231,6 +236,7 @@ export default function RegistrationForm({
 
   const selectTab = (type: RequestType) => {
     setValues((prev) => ({ ...prev, request_type: type }));
+    setOptionalOpen(type === "trial" ? false : defaultExpandedOptional);
     setSubmitError(null);
     setSuccessMessage(null);
   };
@@ -323,6 +329,26 @@ export default function RegistrationForm({
       }
     }
 
+    setIndemnityAccepted(false);
+    setSubmitError(null);
+    const dialog = indemnityDialogRef.current;
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+    }
+  };
+
+  const closeIndemnityModal = () => {
+    if (isSubmitting) return;
+    const dialog = indemnityDialogRef.current;
+    if (dialog?.open) {
+      dialog.close();
+    }
+    setIndemnityAccepted(false);
+  };
+
+  const confirmAndSubmit = async () => {
+    if (isSubmitting || !indemnityAccepted) return;
+
     setIsSubmitting(true);
     setSubmitError(null);
     setAnnouncement("Submitting your request...");
@@ -330,6 +356,12 @@ export default function RegistrationForm({
     const result = await submitMemberRequest(values);
 
     setIsSubmitting(false);
+
+    const dialog = indemnityDialogRef.current;
+    if (dialog?.open) {
+      dialog.close();
+    }
+    setIndemnityAccepted(false);
 
     if (result.ok) {
       setSuccessMessage(result.message);
@@ -706,7 +738,7 @@ export default function RegistrationForm({
                   htmlFor={`${uid}-plan-interest`}
                   className="mb-2 block font-mono-tech text-xs tracking-[0.18em] text-white uppercase"
                 >
-                  Preferred Plan / Program (Optional)
+                  Preferred Plan (Optional)
                 </label>
                 <select
                   id={`${uid}-plan-interest`}
@@ -735,26 +767,21 @@ export default function RegistrationForm({
                       </option>
                     ))}
                   </optgroup>
-                  <optgroup label="Special Packages">
-                    {SPECIAL_PACKAGES.map((pkg) => (
-                      <option key={pkg.id} value={pkg.title}>
-                        {pkg.title} ({pkg.duration} — {pkg.price})
-                      </option>
-                    ))}
-                  </optgroup>
-                  <optgroup label="Training Programs">
-                    {TRAINING_PROGRAMS.map((prog) => (
-                      <option key={prog.id} value={`Program: ${prog.title}`}>
-                        {prog.title}
-                      </option>
-                    ))}
+                  <optgroup label="Day Pass">
+                    {SPECIAL_PACKAGES.filter((pkg) => pkg.id === "day-pass").map(
+                      (pkg) => (
+                        <option key={pkg.id} value={pkg.title}>
+                          {pkg.title} ({pkg.duration} — {pkg.price})
+                        </option>
+                      )
+                    )}
                   </optgroup>
                 </select>
               </div>
             )}
 
-            {/* Toggle for Optional Details (Collapsed on home page, Expanded on /reigster) */}
-            {!defaultExpandedOptional && (
+            {/* Toggle for Optional Details (Always collapsible on Trial; collapsed on home page, expanded on /register Membership) */}
+            {(!defaultExpandedOptional || isTrial) && (
               <div className="border-t border-white/10 pt-4">
                 <button
                   type="button"
@@ -766,7 +793,9 @@ export default function RegistrationForm({
                   <span>
                     {optionalOpen
                       ? "Hide Optional Profile & Health Details"
-                      : "Add Optional Profile, Goals & Emergency Details"}
+                      : isTrial
+                        ? "Add Optional Profile & Health Details"
+                        : "Add Optional Profile, Goals & Emergency Details"}
                   </span>
                   <ChevronDown
                     aria-hidden="true"
@@ -924,42 +953,44 @@ export default function RegistrationForm({
                 />
               </div>
 
-              {/* Fitness Goals (Multi-Select) */}
-              <fieldset>
-                <legend className="mb-3 font-mono-tech text-xs tracking-[0.18em] text-white uppercase">
-                  Fitness Goals (Select all that apply)
-                </legend>
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  {FITNESS_GOALS.map((goal) => {
-                    const checked = values.goals.includes(goal);
-                    const goalId = `${uid}-goal-${goal
-                      .toLowerCase()
-                      .replace(/[^a-z0-9]+/g, "-")}`;
-                    return (
-                      <label
-                        key={goal}
-                        htmlFor={goalId}
-                        className={`flex min-h-11 cursor-pointer items-center gap-3 border px-3.5 py-2.5 text-sm transition-colors ${
-                          checked
-                            ? "border-accent/70 bg-[#080808] text-white"
-                            : "border-white/15 bg-[#080808]/60 text-[#D4D4D4] hover:border-white/30"
-                        }`}
-                      >
-                        <input
-                          id={goalId}
-                          type="checkbox"
-                          name="goals"
-                          value={goal}
-                          checked={checked}
-                          onChange={() => toggleGoal(goal)}
-                          className="h-4 w-4 shrink-0 accent-[var(--accent)]"
-                        />
-                        <span>{goal}</span>
-                      </label>
-                    );
-                  })}
-                </div>
-              </fieldset>
+              {/* Fitness Goals (Multi-Select — Membership only) */}
+              {!isTrial && (
+                <fieldset>
+                  <legend className="mb-3 font-mono-tech text-xs tracking-[0.18em] text-white uppercase">
+                    Fitness Goals (Select all that apply)
+                  </legend>
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    {FITNESS_GOALS.map((goal) => {
+                      const checked = values.goals.includes(goal);
+                      const goalId = `${uid}-goal-${goal
+                        .toLowerCase()
+                        .replace(/[^a-z0-9]+/g, "-")}`;
+                      return (
+                        <label
+                          key={goal}
+                          htmlFor={goalId}
+                          className={`flex min-h-11 cursor-pointer items-center gap-3 border px-3.5 py-2.5 text-sm transition-colors ${
+                            checked
+                              ? "border-accent/70 bg-[#080808] text-white"
+                              : "border-white/15 bg-[#080808]/60 text-[#D4D4D4] hover:border-white/30"
+                          }`}
+                        >
+                          <input
+                            id={goalId}
+                            type="checkbox"
+                            name="goals"
+                            value={goal}
+                            checked={checked}
+                            onChange={() => toggleGoal(goal)}
+                            className="h-4 w-4 shrink-0 accent-[var(--accent)]"
+                          />
+                          <span>{goal}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+              )}
 
               {/* Medical Notes */}
               <div>
@@ -1142,6 +1173,149 @@ export default function RegistrationForm({
           </form>
         </>
       )}
+
+      {/* Indemnity & Terms Consent Modal */}
+      <dialog
+        ref={indemnityDialogRef}
+        data-lenis-prevent
+        aria-labelledby={`${uid}-indemnity-title`}
+        onCancel={(e) => {
+          if (isSubmitting) {
+            e.preventDefault();
+          } else {
+            setIndemnityAccepted(false);
+          }
+        }}
+        className="m-auto w-[calc(100%-2rem)] max-w-2xl border border-white/20 bg-[#151515] p-0 text-white shadow-2xl backdrop:bg-[#080808]/85 backdrop:backdrop-blur-sm"
+      >
+        <div className="flex max-h-[85dvh] flex-col">
+          <div className="flex items-start justify-between gap-4 border-b border-white/10 px-6 py-5 sm:px-8">
+            <div className="flex items-center gap-3">
+              <ShieldCheck
+                aria-hidden="true"
+                className="h-5 w-5 shrink-0 text-accent"
+              />
+              <div>
+                <p className="font-mono-tech text-[0.65rem] tracking-[0.22em] text-accent uppercase">
+                  Mandatory Declaration
+                </p>
+                <h4
+                  id={`${uid}-indemnity-title`}
+                  className="font-display mt-0.5 text-2xl font-extrabold tracking-tight text-white uppercase sm:text-3xl"
+                >
+                  Indemnity &amp; Terms
+                </h4>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={closeIndemnityModal}
+              disabled={isSubmitting}
+              aria-label="Go back to registration form"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-white/15 bg-[#080808] text-[#A0A0A0] transition-colors hover:border-accent hover:text-white disabled:opacity-50"
+            >
+              <X aria-hidden="true" className="h-4 w-4" />
+            </button>
+          </div>
+
+          <div
+            data-lenis-prevent
+            className="space-y-4 overflow-y-auto overscroll-contain px-6 py-5 text-sm leading-relaxed text-[#D4D4D4] sm:px-8"
+          >
+            <p>
+              I hereby declare that I am voluntarily participating in the
+              fitness programs and training activities at Guha Fitness. I confirm
+              that I am physically fit and do not have any medical condition
+              that prevents me from performing exercise or physical activity.
+            </p>
+            <p>
+              I understand that activities such as weight training, functional
+              training, HIIT, and combat sports may involve risk of injury. I
+              agree to follow all gym rules and the instructions given by
+              trainers and staff.
+            </p>
+            <p>
+              I take full responsibility for my health and safety while using
+              the facilities at Guha Fitness. The gym management, trainers, and
+              staff will not be responsible for any injury, accident, loss, or
+              damage that may occur during my workout or while using gym
+              equipment.
+            </p>
+            <p>
+              I agree to inform the gym management if I have any medical
+              condition, injury, or health issue before starting training.
+            </p>
+
+            <div className="border-t border-white/10 pt-4">
+              <p className="font-mono-tech text-xs font-bold tracking-[0.18em] text-accent uppercase">
+                TERMS &amp; CONDITIONS
+              </p>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-[#D4D4D4]">
+                <li>Membership fees are non-refundable and non-transferable.</li>
+                <li>Members are responsible for their personal belongings.</li>
+                <li>
+                  Management is not responsible for injuries during workouts.
+                </li>
+                <li>
+                  Membership may be cancelled for violation of gym rules.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="border-t border-white/10 bg-[#080808] px-6 py-5 sm:px-8">
+            <label
+              htmlFor={`${uid}-indemnity-consent`}
+              className="flex cursor-pointer items-start gap-3 text-sm text-white"
+            >
+              <input
+                id={`${uid}-indemnity-consent`}
+                type="checkbox"
+                checked={indemnityAccepted}
+                onChange={(e) => setIndemnityAccepted(e.target.checked)}
+                disabled={isSubmitting}
+                className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)]"
+              />
+              <span>
+                I have read, understood, and consent to the above Indemnity
+                Declaration and Terms &amp; Conditions.
+              </span>
+            </label>
+
+            <div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                onClick={closeIndemnityModal}
+                disabled={isSubmitting}
+                className="inline-flex min-h-11 items-center justify-center border border-white/25 px-6 py-2.5 font-mono-tech text-xs font-semibold tracking-[0.18em] text-white uppercase transition-colors hover:border-white hover:bg-white/5 disabled:opacity-50"
+              >
+                Go Back
+              </button>
+              <button
+                type="button"
+                onClick={confirmAndSubmit}
+                disabled={!indemnityAccepted || isSubmitting}
+                className="inline-flex min-h-11 items-center justify-center gap-2 bg-accent px-6 py-2.5 font-mono-tech text-xs font-bold tracking-[0.18em] text-accent-ink uppercase transition-all hover:bg-white disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2
+                      aria-hidden="true"
+                      className="h-4 w-4 animate-spin"
+                    />
+                    <span>Submitting...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>I Consent &amp; Submit</span>
+                    <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+        </div>
+      </dialog>
     </div>
   );
 }

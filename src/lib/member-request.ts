@@ -153,7 +153,9 @@ export function buildMemberRequestPayload(
   const address = values.address.trim();
   if (address) payload.address = address;
 
-  if (values.goals.length > 0) payload.goals = [...values.goals];
+  if (values.request_type === "membership" && values.goals.length > 0) {
+    payload.goals = [...values.goals];
+  }
 
   const medicalNotes = values.medical_notes.trim();
   if (medicalNotes) payload.medical_notes = medicalNotes;
